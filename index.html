@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VerdePratico - Guida Agronomica</title>
+  <meta name="theme-color" content="#2d5a3c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VerdePratico" />
+  <meta name="application-name" content="VerdePratico" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%232d5a3c%22/%3E%0A%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2232%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M256%20410V200%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M256%20210c0-75-65-110-135-110%200%2070%2040%20120%20135%20110z%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M256%20210c0-75%2065-110%20135-110%200%2070-40%20120-135%20110z%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --surface: #ffffff;
+      --primary: #2d5a3c;
+      --primary-dark: #1f402a;
+      --accent: #689f38;
+      --text: #1c2820;
+      --muted: #5c6e62;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .ph-bar {
+      background: linear-gradient(90deg, #d32f2f 0%, #f57c00 22%, #fbc02d 42%, #7cb342 52%, #2e7d32 62%, #0288d1 80%, #512da8 100%);
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 18, 0.58);
+      backdrop-filter: blur(3px);
+    }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-emerald-900/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#2d5a3c] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0C12 5 8 3 4 3c0 4 2 8 8 6zm0 0c0-4 4-6 8-6 0 4-2 8-8 6z"/>
+          </svg>
+        </div>
+        <div class="leading-tight truncate">
+          <h1 class="font-bold text-base sm:text-lg text-[#1f402a] tracking-tight truncate">VerdePratico</h1>
+          <p class="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-emerald-700/80">Guida Agronomica</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-hide">
+        <button onclick="openPhotoModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2d5a3c] hover:bg-[#1f402a] text-white text-xs sm:text-sm font-medium transition shrink-0 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span class="hidden sm:inline">Riconosci da foto</span>
+          <span class="sm:hidden">Foto AI</span>
+        </button>
+
+        <button onclick="openAddModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#1f402a] border border-emerald-200 text-xs sm:text-sm font-medium transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span class="hidden sm:inline">Aggiungi</span>
+        </button>
+
+        <button onclick="openApiKeyModal()" id="apiKeyNavBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs sm:text-sm font-medium transition shrink-0" title="Impostazioni API Key Gemini">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+          <span>API Key</span>
+          <span id="apiKeyDot" class="w-2 h-2 rounded-full bg-red-500"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pb-2 flex items-center gap-2 overflow-x-auto scrollbar-hide">
+      <button onclick="switchTab('catalogo')" id="tab-catalogo" class="tab-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-[#2d5a3c] text-white shrink-0">
+        Catalogo (<span id="count-catalogo">25</span>)
+      </button>
+      <button onclick="switchTab('calcolatore')" id="tab-calcolatore" class="tab-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-emerald-50 text-emerald-900 hover:bg-emerald-100 shrink-0">
+        Calcolatore Irrigazione &amp; pH
+      </button>
+      <button onclick="switchTab('diario')" id="tab-diario" class="tab-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-emerald-50 text-emerald-900 hover:bg-emerald-100 shrink-0">
+        Le mie piante (<span id="count-diario">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+
+    <!-- VIEW: CATALOGO -->
+    <section id="view-catalogo">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-br from-[#1f402a] via-[#2d5a3c] to-[#3f7550] text-white p-5 sm:p-7 mb-6 shadow-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="max-w-2xl">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-100 text-[11px] font-medium mb-2">
+              Schede tecniche reali per interno, terrazzo e giardino
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold leading-snug mb-1.5">
+              Coltiva con metodo: terriccio, irrigazione e pH su misura.
+            </h2>
+            <p class="text-sm text-emerald-100/90">
+              Consulta 25 specie con formule di substrato, pH dell'acqua e cicli stagionali. Oppure scatta una foto con la tua chiave Gemini AI o aggiungi una pianta tramite Wikipedia.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button onclick="openPhotoModal()" class="px-4 py-2 rounded-xl bg-white text-[#1f402a] font-semibold text-sm hover:bg-emerald-50 transition shadow">
+              Riconosci da foto
+            </button>
+            <button onclick="openAddModal()" class="px-4 py-2 rounded-xl bg-emerald-900/50 border border-white/25 text-white font-semibold text-sm hover:bg-emerald-900/70 transition">
+              + Nuova pianta
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-900/10 mb-5 flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+          <input id="searchInput" type="text" placeholder="Cerca per nome comune o scientifico (es. Monstera, Ficus...)" oninput="renderCatalog()" class="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm" />
+        </div>
+        <select id="filterCategory" onchange="renderCatalog()" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          <option value="tutte">Tutte le categorie</option>
+          <option value="Interno">Piante d'appartamento</option>
+          <option value="Esterno">Esterno / Giardino</option>
+          <option value="Succulenta">Succulente e Cactus</option>
+          <option value="Aromatica">Aromatiche</option>
+          <option value="Frutta">Frutta / Orto in vaso</option>
+        </select>
+        <select id="filterLight" onchange="renderCatalog()" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          <option value="tutte">Qualsiasi luce</option>
+          <option value="Sole diretto">Sole diretto</option>
+          <option value="Indiretta luminosa">Luce indiretta luminosa</option>
+          <option value="Mezz'ombra">Mezz'ombra / Poca luce</option>
+        </select>
+        <select id="filterDifficulty" onchange="renderCatalog()" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          <option value="tutte">Qualsiasi difficoltà</option>
+          <option value="Facile">Facile</option>
+          <option value="Media">Media</option>
+          <option value="Impegnativa">Impegnativa</option>
+        </select>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="emptyCatalog" class="hidden text-center py-12 text-gray-500">
+        Nessuna pianta trovata con questi filtri. Prova ad aggiungerla manualmente o con una foto!
+      </div>
+    </section>
+
+    <!-- VIEW: CALCOLATORE -->
+    <section id="view-calcolatore" class="hidden">
+      <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-emerald-900/10 max-w-3xl mx-auto">
+        <h2 class="text-xl font-bold text-[#1f402a] mb-1">Calcolatore Irrigazione &amp; pH</h2>
+        <p class="text-sm text-gray-600 mb-5">Calcola la quantità indicativa d'acqua e la frequenza in base a specie, diametro del vaso, materiale e stagione.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Seleziona pianta</label>
+            <select id="calcPlant" onchange="updateCalculator()" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Diametro vaso: <span id="calcPotVal" class="text-emerald-700 font-bold">20 cm</span></label>
+            <input id="calcPot" type="range" min="10" max="50" step="2" value="20" oninput="updateCalculator()" class="w-full accent-[#2d5a3c]" />
+            <div class="flex justify-between text-[11px] text-gray-400"><span>10 cm</span><span>30 cm</span><span>50 cm</span></div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Materiale vaso</label>
+            <select id="calcMaterial" onchange="updateCalculator()" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="plastica">Plastica / Ceramica smaltata</option>
+              <option value="terracotta">Terracotta traspirante (+evaporazione)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Stagione</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="setSeason('estate')" id="btn-season-estate" class="py-2 rounded-xl border font-semibold text-sm bg-[#2d5a3c] text-white border-[#2d5a3c]">Primavera / Estate</button>
+              <button type="button" onclick="setSeason('inverno')" id="btn-season-inverno" class="py-2 rounded-xl border font-semibold text-sm bg-white text-gray-700 border-gray-200">Autunno / Inverno</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="calcResult" class="rounded-2xl bg-emerald-50 border border-emerald-200 p-5"></div>
+
+        <div class="mt-5 rounded-2xl bg-white border border-emerald-900/10 p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-[#1f402a]">🧪 Guida pH acqua &amp; Correzione calcare</h3>
+              <p class="text-xs text-gray-500">Confronta l'acqua di partenza con il range ideale della pianta selezionata.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="tapPhInput" class="text-xs font-semibold text-gray-700">pH acqua:</label>
+              <input id="tapPhInput" type="number" step="0.1" min="4.0" max="9.0" value="7.8" oninput="updatePhAndSubstrateTool()" class="w-20 px-2.5 py-1.5 rounded-xl border border-gray-200 text-sm font-semibold text-center" />
+            </div>
+          </div>
+          <div id="phAdviceBox" class="rounded-xl p-3.5 text-xs leading-relaxed border"></div>
+          <div class="border-t pt-4">
+            <h4 class="text-sm font-bold text-[#1f402a] mb-2">🪵 Ricette substrati &amp; composizione rapida</h4>
+            <div id="substrateRecipeBox" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: DIARIO -->
+    <section id="view-diario" class="hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl font-bold text-[#1f402a]">Le mie piante</h2>
+          <p class="text-sm text-gray-600">Scadenze, irrigazioni, concimazioni e note salvate in locale.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportBackupJson()" class="px-3 py-2 rounded-xl bg-white border border-emerald-200 text-[#1f402a] text-xs font-semibold hover:bg-emerald-50 transition">
+            Esporta JSON
+          </button>
+          <label class="px-3 py-2 rounded-xl bg-white border border-emerald-200 text-[#1f402a] text-xs font-semibold hover:bg-emerald-50 transition cursor-pointer">
+            Importa JSON
+            <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+          </label>
+          <button onclick="switchTab('catalogo')" class="px-3.5 py-2 rounded-xl bg-[#2d5a3c] text-white text-xs font-semibold hover:bg-[#1f402a] transition">
+            + Dal catalogo
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 mb-4 overflow-x-auto scrollbar-hide">
+        <button onclick="setDiaryFilter('tutte')" id="diary-filter-tutte" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#2d5a3c] text-white transition shrink-0">Tutte</button>
+        <button onclick="setDiaryFilter('urgenti')" id="diary-filter-urgenti" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-emerald-200 text-emerald-900 hover:bg-emerald-50 transition shrink-0">Da bagnare ora</button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-emerald-900/10 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs text-gray-700 space-y-0.5">
+          <div class="font-bold text-[#1f402a] flex items-center gap-2">
+            <span>🔔 Notifiche automatiche irrigazione urgente</span>
+            <span id="notifStatusBadge" class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-[10px] font-semibold">Disattivate</span>
+          </div>
+          <p class="text-[11px] text-gray-500">Controlla all'apertura e ogni ora (quando la pagina è aperta) le piante in ritardo o in scadenza oggi. Export <code>.ics</code> per promemoria di sistema.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-[#1f402a] cursor-pointer">
+            <input id="notifAutoToggle" type="checkbox" onchange="toggleAutoNotifications(this.checked)" class="accent-[#2d5a3c]" />
+            <span>Auto</span>
+          </label>
+          <button onclick="requestAndTestNotifications()" class="px-3 py-1.5 rounded-xl bg-[#2d5a3c] hover:bg-[#1f402a] text-white text-xs font-semibold transition">
+            Attiva / Testa
+          </button>
+          <button onclick="exportUrgentIcs()" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200 text-[#1f402a] text-xs font-semibold hover:bg-emerald-50 transition">
+            📅 .ics
+          </button>
+        </div>
+      </div>
+
+      <div id="diaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="emptyDiary" class="bg-white rounded-2xl border border-dashed border-emerald-300 p-10 text-center text-gray-500">
+        Non hai ancora aggiunto nessuna pianta al tuo diario.<br/>
+        Apri una scheda nel <strong>Catalogo</strong> e tocca <strong>"Aggiungi alle mie piante"</strong>.
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-emerald-900/10 bg-white/70 py-4 text-center text-xs text-gray-500 mt-8">
+    VerdePratico • Dati salvati in locale nel tuo browser (<code>localStorage</code>) • Nessun server esterno richiesto
+  </footer>
+
+  <!-- MODAL: DETTAGLIO PIANTA -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-emerald-900/10">
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: AGGIUNGI MANUALMENTE + WIKIPEDIA -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="bg-[#2d5a3c] text-white px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+        <div>
+          <h3 id="addModalTitle" class="font-bold text-lg">Aggiungi una nuova pianta</h3>
+          <p class="text-xs text-emerald-100">Cerca su Wikipedia per recuperare foto e dati base automaticamente.</p>
+        </div>
+        <button onclick="closeModal('addModal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="flex gap-2">
+          <input id="wikiQuery" type="text" placeholder="Es. Calathea makoyana, Alocasia, Gelsomino..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <button onclick="searchWikipedia()" id="wikiBtn" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shrink-0">Cerca</button>
+        </div>
+        <div id="wikiStatus" class="hidden text-xs rounded-xl p-2.5"></div>
+
+        <form id="addPlantForm" onsubmit="saveCustomPlant(event)" class="space-y-3">
+          <input type="hidden" id="fEditId" value="" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Nome comune *</label>
+              <input id="fName" required type="text" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Nome scientifico</label>
+              <input id="fSci" type="text" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm italic" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Categoria</label>
+              <select id="fCat" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+                <option value="Interno">Interno</option>
+                <option value="Esterno">Esterno</option>
+                <option value="Succulenta">Succulenta</option>
+                <option value="Aromatica">Aromatica</option>
+                <option value="Frutta">Frutta</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Difficoltà</label>
+              <select id="fDiff" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+                <option value="Facile">Facile</option>
+                <option value="Media">Media</option>
+                <option value="Impegnativa">Impegnativa</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Luce</label>
+              <select id="fLight" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+                <option value="Indiretta luminosa">Indiretta luminosa</option>
+                <option value="Sole diretto">Sole diretto</option>
+                <option value="Mezz'ombra">Mezz'ombra</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">URL Immagine (opzionale)</label>
+              <input id="fImg" type="text" placeholder="https://..." oninput="updateAddImgPreview()" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+            </div>
+            <div id="fImgPreviewWrap" class="hidden sm:col-span-2">
+              <img id="fImgPreview" src="" alt="Anteprima" class="w-full h-36 object-cover rounded-xl border border-gray-200" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Terriccio consigliato</label>
+            <input id="fSoil" type="text" value="60% terriccio universale, 25% perlite, 15% corteccia fine" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-700 mb-1">Gg. Estate</label>
+              <input id="fWaterSummer" type="number" min="1" max="60" value="5" class="w-full px-2.5 py-2 rounded-xl border border-gray-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-700 mb-1">Gg. Inverno</label>
+              <input id="fWaterWinter" type="number" min="1" max="90" value="10" class="w-full px-2.5 py-2 rounded-xl border border-gray-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-700 mb-1">pH min</label>
+              <input id="fPhMin" type="number" step="0.1" min="4" max="8.5" value="5.5" class="w-full px-2.5 py-2 rounded-xl border border-gray-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-700 mb-1">pH max</label>
+              <input id="fPhMax" type="number" step="0.1" min="4" max="8.5" value="6.5" class="w-full px-2.5 py-2 rounded-xl border border-gray-200 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Temperatura</label>
+              <input id="fTemp" type="text" value="18–26 °C" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Umidità</label>
+              <input id="fHum" type="text" value="50–65%" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Concimazione</label>
+            <input id="fFert" type="text" value="Concime bilanciato liquido ogni 15–20 giorni in primavera/estate" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Consiglio pratico</label>
+            <textarea id="fTip" rows="2" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="Evita ristagni nel sottovaso..."></textarea>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#2d5a3c] hover:bg-[#1f402a] text-white font-semibold text-sm transition">
+            Salva nel catalogo
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RICONOSCI DA FOTO (GEMINI AI) -->
+  <div id="photoModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="bg-[#2d5a3c] text-white px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+        <div>
+          <h3 class="font-bold text-lg flex items-center gap-2">
+            <span>Riconosci pianta da foto</span>
+          </h3>
+          <p class="text-xs text-emerald-100">Scatta o carica un'immagine: Gemini AI genera la scheda agronomica.</p>
+        </div>
+        <button onclick="closeModal('photoModal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div id="noApiWarning" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 flex items-center justify-between gap-2">
+          <span>Inserisci prima la tua chiave API gratuita di Google AI Studio per abilitare l'analisi AI.</span>
+          <button onclick="closeModal('photoModal'); openApiKeyModal();" class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white font-semibold shrink-0">Configura</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1 bg-gray-100 rounded-xl">
+          <button type="button" onclick="setPhotoMode('identify')" id="btn-photo-identify" class="py-2 rounded-lg text-xs font-bold bg-[#2d5a3c] text-white transition">Riconosci specie</button>
+          <button type="button" onclick="setPhotoMode('diagnose')" id="btn-photo-diagnose" class="py-2 rounded-lg text-xs font-bold text-gray-700 hover:bg-white transition">Controlla salute</button>
+        </div>
+
+        <div id="photoDiagnosisResult" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2 text-sm text-emerald-950"></div>
+
+        <div class="grid grid-cols-1 gap-2.5">
+          <label class="flex flex-col items-center justify-center gap-1.5 py-4 px-3 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/50 hover:bg-emerald-50 cursor-pointer transition">
+            <svg class="w-6 h-6 text-[#2d5a3c]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+            <span class="text-sm font-semibold text-[#1f402a]">Scatta una foto</span>
+            <input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(event)" class="hidden" />
+          </label>
+          <label class="flex flex-col items-center justify-center gap-1.5 py-3.5 px-3 rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 hover:bg-gray-100 cursor-pointer transition">
+            <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span class="text-sm font-semibold text-gray-700">Carica dalla galleria</span>
+            <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden" />
+          </label>
+        </div>
+
+        <div id="photoPreviewWrap" class="hidden">
+          <img id="photoPreview" src="" alt="Anteprima" class="w-full max-h-64 object-cover rounded-xl border border-gray-200" />
+        </div>
+
+        <div id="photoLoading" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+          <div class="inline-block w-6 h-6 border-2 border-[#2d5a3c] border-t-transparent rounded-full animate-spin mb-2"></div>
+          <p class="text-sm font-semibold text-[#1f402a]">Analisi della pianta in corso...</p>
+          <p class="text-xs text-gray-600">Sto identificando la specie e calcolando terriccio, irrigazione e pH.</p>
+        </div>
+
+        <div id="photoError" class="hidden rounded-xl bg-red-50 border border-red-200 p-4 space-y-2.5">
+          <p id="photoErrorText" class="text-sm text-red-800 font-medium"></p>
+          <p id="photoErrorDetails" class="text-xs text-red-700/90 font-mono bg-red-100/70 rounded-lg p-2 break-words hidden"></p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="resetPhotoModal()" class="px-3 py-1.5 rounded-lg bg-white border border-red-200 text-red-800 text-xs font-semibold hover:bg-red-50">Riprova con un'altra foto</button>
+            <button onclick="closeModal('photoModal'); openAddModal();" class="px-3 py-1.5 rounded-lg bg-[#2d5a3c] text-white text-xs font-semibold hover:bg-[#1f402a]">Inserisci nome manualmente</button>
+          </div>
+        </div>
+
+        <div id="photoResult" class="hidden space-y-3 border-t pt-4">
+          <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+            <span>Pianta riconosciuta! Verifica e salva nel catalogo:</span>
+          </div>
+          <input type="hidden" id="aiImgData" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600">Nome comune</label>
+              <input id="aiName" type="text" class="w-full px-2.5 py-1.5 rounded-lg border text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600">Nome scientifico</label>
+              <input id="aiSci" type="text" class="w-full px-2.5 py-1.5 rounded-lg border text-sm italic" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600">Categoria</label>
+              <select id="aiCat" class="w-full px-2.5 py-1.5 rounded-lg border text-sm bg-white">
+                <option value="Interno">Interno</option>
+                <option value="Esterno">Esterno</option>
+                <option value="Succulenta">Succulenta</option>
+                <option value="Aromatica">Aromatica</option>
+                <option value="Frutta">Frutta</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600">Luce</label>
+              <select id="aiLight" class="w-full px-2.5 py-1.5 rounded-lg border text-sm bg-white">
+                <option value="Indiretta luminosa">Indiretta luminosa</option>
+                <option value="Sole diretto">Sole diretto</option>
+                <option value="Mezz'ombra">Mezz'ombra</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-600">Terriccio</label>
+            <input id="aiSoil" type="text" class="w-full px-2.5 py-1.5 rounded-lg border text-sm" />
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <div>
+              <label class="block text-[10px] font-semibold text-gray-600">Gg. Est.</label>
+              <input id="aiWaterSummer" type="number" class="w-full px-2 py-1.5 rounded-lg border text-sm" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-gray-600">Gg. Inv.</label>
+              <input id="aiWaterWinter" type="number" class="w-full px-2 py-1.5 rounded-lg border text-sm" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-gray-600">pH min</label>
+              <input id="aiPhMin" type="number" step="0.1" class="w-full px-2 py-1.5 rounded-lg border text-sm" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-gray-600">pH max</label>
+              <input id="aiPhMax" type="number" step="0.1" class="w-full px-2 py-1.5 rounded-lg border text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600">Temperatura</label>
+              <input id="aiTemp" type="text" class="w-full px-2.5 py-1.5 rounded-lg border text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600">Umidità</label>
+              <input id="aiHum" type="text" class="w-full px-2.5 py-1.5 rounded-lg border text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-600">Concimazione</label>
+            <input id="aiFert" type="text" class="w-full px-2.5 py-1.5 rounded-lg border text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-600">Consiglio pratico</label>
+            <textarea id="aiTip" rows="2" class="w-full px-2.5 py-1.5 rounded-lg border text-sm"></textarea>
+          </div>
+          <button onclick="saveAiPlant()" class="w-full py-2.5 rounded-xl bg-[#2d5a3c] hover:bg-[#1f402a] text-white font-semibold text-sm">
+            Salva nel catalogo (Badge AI)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL: NOTA E IMPOSTAZIONI DIARIO -->
+  <div id="diaryNoteModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="bg-[#2d5a3c] text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="diaryNoteTitle" class="font-bold text-base truncate">Scheda diario</h3>
+        <button onclick="closeModal('diaryNoteModal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <input type="hidden" id="dnPlantId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Diametro vaso (cm)</label>
+            <input id="dnPotCm" type="number" min="8" max="80" value="20" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Materiale vaso</label>
+            <select id="dnMaterial" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+              <option value="plastica">Plastica / Ceramica</option>
+              <option value="terracotta">Terracotta</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Nuova nota / rinvaso</label>
+          <input id="dnNewNote" type="text" placeholder="Es. usato concime liquido, foglie gialle, rinvasata..." class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+        </div>
+        <button onclick="saveDiaryNoteAndSettings()" class="w-full py-2.5 rounded-xl bg-[#2d5a3c] hover:bg-[#1f402a] text-white font-semibold text-sm">Salva</button>
+        <div class="border-t pt-3">
+          <div class="text-xs font-bold text-[#1f402a] mb-2">Storico recente</div>
+          <div id="dnHistoryList" class="space-y-1.5 max-h-40 overflow-y-auto text-xs text-gray-600"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL: CAMBIA FOTO PIANTA (GALLERIA / URL / WIKIPEDIA) -->
+  <div id="photoPickerModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="bg-[#2d5a3c] text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="photoPickerTitle" class="font-bold text-base truncate">Cambia foto pianta</h3>
+          <p class="text-xs text-emerald-100">Galleria, URL diretto o ripristino da Wikipedia.</p>
+        </div>
+        <button onclick="closeModal('photoPickerModal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <input type="hidden" id="ppPlantId" />
+        <div class="rounded-xl overflow-hidden border border-gray-200 bg-emerald-50 h-44 relative">
+          <img id="ppPreview" src="" alt="Anteprima" onerror="handlePickerImgError()" class="w-full h-full object-cover" />
+          <span id="ppSourceBadge" class="hidden absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-black/65 text-white text-[10px] font-semibold"></span>
+        </div>
+        <p id="ppUrlWarning" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+          Impossibile caricare l'URL (blocco hotlink o link non valido). Verifica il link o usa una foto dalla galleria.
+        </p>
+        <label class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/60 hover:bg-emerald-50 cursor-pointer text-sm font-semibold text-[#1f402a] transition">
+          <span>📷 Scegli dalla galleria</span>
+          <input type="file" accept="image/*" onchange="handlePickerGalleryFile(event)" class="hidden" />
+        </label>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Oppure incolla un URL immagine</label>
+          <input id="ppUrlInput" type="url" placeholder="https://..." oninput="previewPickerUrl()" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="resetPickerToWiki()" id="ppResetBtn" class="px-3 py-2 rounded-xl border border-gray-200 text-gray-700 text-xs font-semibold hover:bg-gray-50">
+            🔄 Ripristina Wiki
+          </button>
+          <button type="button" onclick="savePickedPhoto()" class="px-5 py-2.5 rounded-xl bg-[#2d5a3c] hover:bg-[#1f402a] text-white text-sm font-semibold">
+            Salva foto
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: API KEY -->
+  <div id="apiKeyModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="bg-[#2d5a3c] text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-lg">Impostazioni Gemini API Key</h3>
+        <button onclick="closeModal('apiKeyModal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-gray-600 leading-relaxed">
+          La tua chiave viene salvata <strong>solo localmente nel tuo browser</strong> (<code>localStorage</code>) e non viene mai inviata ad altri server. Serve unicamente per il riconoscimento da foto con Gemini. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-emerald-700 font-semibold underline">Ottieni una chiave gratuita su Google AI Studio</a>.
+        </p>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Chiave API Google AI Studio</label>
+          <div class="flex gap-2">
+            <input id="apiKeyInput" type="password" placeholder="AIza..." class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <button type="button" onclick="toggleApiVisibility()" class="px-3 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-gray-50">Mostra</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Modello Gemini</label>
+          <select id="apiModelSelect" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Consigliato)</option>
+            <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+            <option value="gemini-3.5-flash-lite">gemini-2.5-flash</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" onclick="clearApiKey()" class="px-3 py-2 rounded-xl border border-red-200 text-red-700 text-xs font-semibold hover:bg-red-50">Rimuovi chiave</button>
+          <button type="button" onclick="saveApiKey()" class="px-5 py-2 rounded-xl bg-[#2d5a3c] hover:bg-[#1f402a] text-white text-sm font-semibold">Salva</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+        <rect width="600" height="400" fill="#e6efe4"/>
+        <circle cx="300" cy="180" r="70" fill="#2d5a3c" opacity="0.15"/>
+        <path d="M300 260V160c0-38-30-60-65-60 0 38 25 65 65 60zm0 0V160c0-38 30-60 65-60 0 38-25 65-65 60z" fill="#2d5a3c" opacity="0.7"/>
+        <text x="300" y="305" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1f402a" font-weight="bold">VerdePratico</text>
+      </svg>`
+    );
+
+    const BASE_PLANTS = [
+      {
+        id: "monstera", name: "Monstera deliciosa", scientific: "Monstera deliciosa", category: "Interno", difficulty: "Facile",
+        light: "Indiretta luminosa", soil: "50% terriccio torboso, 25% corteccia (bark), 25% perlite",
+        waterSummer: 6, waterWinter: 12, phMin: 5.5, phMax: 6.5, temp: "18–28 °C", humidity: "60–75%",
+        fertilizer: "Liquido per piante verdi ogni 15 gg (primavera-estate)",
+        tip: "Pulisci le foglie con un panno umido e usa un tutore in muschio per favorire foglie grandi e forate.",
+        img: "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "pothos", name: "Pothos", scientific: "Epipremnum aureum", category: "Interno", difficulty: "Facile",
+        light: "Mezz'ombra", soil: "65% terriccio universale, 25% perlite, 10% corteccia fine",
+        waterSummer: 7, waterWinter: 14, phMin: 6.0, phMax: 7.0, temp: "16–28 °C", humidity: "45–60%",
+        fertilizer: "Ogni 20–30 gg nella stagione calda",
+        tip: "Tollera bene la poca luce; lascia asciugare i primi 3 cm di terra prima di bagnare di nuovo.",
+        img: "https://images.unsplash.com/photo-1596724878582-76f1a8fdc24f?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "sansevieria", name: "Sansevieria (Lingua di suocera)", scientific: "Dracaena trifasciata", category: "Succulenta", difficulty: "Facile",
+        light: "Mezz'ombra", soil: "50% terriccio per cactus, 30% pomice, 20% sabbia silicea",
+        waterSummer: 14, waterWinter: 30, phMin: 6.0, phMax: 7.5, temp: "15–30 °C", humidity: "30–50%",
+        fertilizer: "Concime per grasse 1 volta al mese in estate",
+        tip: "Il nemico numero uno è il ristagno idrico: nel dubbio, rimanda l'irrigazione di qualche giorno.",
+        img: "https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "ficus-lyrata", name: "Ficus lyrata", scientific: "Ficus lyrata", category: "Interno", difficulty: "Impegnativa",
+        light: "Indiretta luminosa", soil: "50% terriccio universale di qualità, 25% corteccia, 25% perlite",
+        waterSummer: 7, waterWinter: 14, phMin: 6.0, phMax: 7.0, temp: "18–26 °C", humidity: "50–65%",
+        fertilizer: "Ogni 15 gg in primavera-estate",
+        tip: "Odia gli spostamenti frequenti e le correnti fredde: trova un punto fisso luminoso.",
+        img: "https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "calathea", name: "Calathea makoyana", scientific: "Goeppertia makoyana", category: "Interno", difficulty: "Impegnativa",
+        light: "Indiretta luminosa", soil: "50% terriccio torboso, 25% perlite, 25% corteccia fine",
+        waterSummer: 4, waterWinter: 9, phMin: 5.5, phMax: 6.5, temp: "18–26 °C", humidity: "60–80%",
+        fertilizer: "Dose dimezzata ogni 20 gg (primavera-estate)",
+        tip: "Usa acqua piovana, filtrata o decantata 24 ore: è molto sensibile al calcare e al cloro.",
+        img: "https://images.unsplash.com/photo-1600411833196-7c1f6b1a8b90?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "spathiphyllum", name: "Spatifillo", scientific: "Spathiphyllum wallisii", category: "Interno", difficulty: "Facile",
+        light: "Mezz'ombra", soil: "60% terriccio torboso, 25% perlite, 15% humus di lombrico",
+        waterSummer: 4, waterWinter: 8, phMin: 5.5, phMax: 6.5, temp: "18–25 °C", humidity: "55–70%",
+        fertilizer: "Per piante fiorite ogni 15 gg in estate",
+        tip: "Quando ha sete abbassa leggermente le foglie e si riprende in poche ore dopo l'irrigazione.",
+        img: "https://images.unsplash.com/photo-1593691509543-c55fb32d8de5?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "zamioculcas", name: "Zamioculcas", scientific: "Zamioculcas zamiifolia", category: "Interno", difficulty: "Facile",
+        light: "Mezz'ombra", soil: "50% terriccio universale, 30% perlite/pomice, 20% sabbia grossa",
+        waterSummer: 12, waterWinter: 28, phMin: 6.0, phMax: 7.0, temp: "16–28 °C", humidity: "35–55%",
+        fertilizer: "Ogni 30–40 gg in primavera/estate",
+        tip: "Accumula acqua nei rizomi sotterranei: bagna solo a terriccio completamente asciutto.",
+        img: "https://images.unsplash.com/photo-1632207691143-643e2a9a9361?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "aloe-vera", name: "Aloe vera", scientific: "Aloe barbadensis miller", category: "Succulenta", difficulty: "Facile",
+        light: "Sole diretto", soil: "40% terriccio universale, 40% sabbia/pomice, 20% lapillo",
+        waterSummer: 10, waterWinter: 25, phMin: 6.0, phMax: 7.5, temp: "15–32 °C", humidity: "30–45%",
+        fertilizer: "Leggero per grasse ogni 30–45 gg in estate",
+        tip: "Ottima in vaso di terracotta per accelerare l'asciugatura del substrato.",
+        img: "https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "ficus-benjamina", name: "Ficus benjamina", scientific: "Ficus benjamina", category: "Interno", difficulty: "Media",
+        light: "Indiretta luminosa", soil: "60% terriccio universale, 25% perlite, 15% torba",
+        waterSummer: 6, waterWinter: 12, phMin: 6.0, phMax: 7.0, temp: "16–26 °C", humidity: "50–60%",
+        fertilizer: "Ogni 15 gg da aprile a settembre",
+        tip: "La caduta iniziale di foglie dopo l'acquisto è normale adattamento alla luce domestica.",
+        img: "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "orchidea", name: "Orchidea Phalaenopsis", scientific: "Phalaenopsis spp.", category: "Interno", difficulty: "Media",
+        light: "Indiretta luminosa", soil: "80% corteccia di pino media (bark), 20% sfagno o argilla espansa",
+        waterSummer: 7, waterWinter: 12, phMin: 5.5, phMax: 6.2, temp: "18–26 °C", humidity: "55–75%",
+        fertilizer: "Speciale orchidee diluito al 50% ogni 15 gg",
+        tip: "Bagna per immersione 10 minuti solo quando le radici diventano grigio-argentee.",
+        img: "https://images.unsplash.com/photo-1566907225472-514215c9e5cd?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "rosmarino", name: "Rosmarino", scientific: "Salvia rosmarinus", category: "Aromatica", difficulty: "Facile",
+        light: "Sole diretto", soil: "50% terriccio universale, 30% sabbia grossa, 20% lapillo/pomice",
+        waterSummer: 4, waterWinter: 10, phMin: 6.5, phMax: 7.8, temp: "5–32 °C", humidity: "35–55%",
+        fertilizer: "Compost leggero a inizio primavera",
+        tip: "Ama il terreno drenante e leggermente calcareo; spunta spesso le cime per infoltirlo.",
+        img: "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "basilico", name: "Basilico", scientific: "Ocimum basilicum", category: "Aromatica", difficulty: "Facile",
+        light: "Sole diretto", soil: "65% terriccio per orto/aromatiche, 20% humus, 15% perlite",
+        waterSummer: 2, waterWinter: 6, phMin: 6.0, phMax: 7.0, temp: "18–30 °C", humidity: "50–65%",
+        fertilizer: "Organico liquido leggero ogni 15 gg",
+        tip: "Cima subito i fiori bianchi appena compaiono per mantenere le foglie dolci e profumate.",
+        img: "https://images.unsplash.com/photo-1618375569909-3c8616cf7733?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "menta", name: "Menta", scientific: "Mentha spicata", category: "Aromatica", difficulty: "Facile",
+        light: "Mezz'ombra", soil: "70% terriccio fertile, 20% compost, 10% perlite",
+        waterSummer: 2, waterWinter: 7, phMin: 6.0, phMax: 7.0, temp: "10–28 °C", humidity: "50–70%",
+        fertilizer: "Organico ogni 20 gg in primavera-estate",
+        tip: "Coltivala sempre in un vaso separato perché le radici sono molto invasive.",
+        img: "https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "lavanda", name: "Lavanda", scientific: "Lavandula angustifolia", category: "Esterno", difficulty: "Facile",
+        light: "Sole diretto", soil: "45% terriccio universale, 35% sabbia/ghiaietto, 20% pomice",
+        waterSummer: 5, waterWinter: 14, phMin: 6.5, phMax: 8.0, temp: "5–35 °C", humidity: "30–50%",
+        fertilizer: "Minimo o nullo; eccesso di azoto riduce la fioritura",
+        tip: "Pota leggermente dopo la fioritura estiva evitando di tagliare il legno vecchio nudo.",
+        img: "https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "limone", name: "Limone in vaso", scientific: "Citrus limon", category: "Frutta", difficulty: "Media",
+        light: "Sole diretto", soil: "50% terriccio agrumi, 30% pomice/lapillo, 20% stallatico maturo",
+        waterSummer: 3, waterWinter: 10, phMin: 5.5, phMax: 6.8, temp: "10–32 °C", humidity: "45–65%",
+        fertilizer: "Lupini macinati o concime agrumi con microelementi ogni 20 gg",
+        tip: "Ingiallimento delle foglie con venature verdi indica clorosi ferrica: usa chelato di ferro e acqua meno calcarea.",
+        img: "https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "fragola", name: "Fragola", scientific: "Fragaria × ananassa", category: "Frutta", difficulty: "Facile",
+        light: "Sole diretto", soil: "60% terriccio acido/universale, 25% compost, 15% perlite",
+        waterSummer: 2, waterWinter: 7, phMin: 5.5, phMax: 6.5, temp: "12–26 °C", humidity: "50–65%",
+        fertilizer: "Ricco di potassio ogni 15 gg durante fioritura e frutti",
+        tip: "Usa pacciamatura di paglia o corteccia per evitare che i frutti marciscano a contatto con la terra.",
+        img: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "pomodoro", name: "Pomodoro ciliegino", scientific: "Solanum lycopersicum", category: "Frutta", difficulty: "Media",
+        light: "Sole diretto", soil: "60% terriccio orto, 25% compost/humus, 15% perlite",
+        waterSummer: 1, waterWinter: 5, phMin: 6.0, phMax: 6.8, temp: "18–30 °C", humidity: "50–70%",
+        fertilizer: "Ogni 10–14 gg ricco di potassio e calcio",
+        tip: "Irriga sempre alla base senza bagnare le foglie per prevenire la peronospora.",
+        img: "https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "ortensia", name: "Ortensia", scientific: "Hydrangea macrophylla", category: "Esterno", difficulty: "Media",
+        light: "Mezz'ombra", soil: "60% terriccio per acidofile, 25% corteccia, 15% perlite",
+        waterSummer: 2, waterWinter: 8, phMin: 5.0, phMax: 6.2, temp: "10–25 °C", humidity: "60–75%",
+        fertilizer: "Specifico per acidofile ogni 15 gg in primavera-estate",
+        tip: "Il colore dei fiori dipende dal pH: sotto 5.5 tendono al blu, sopra 6.2 virano al rosa.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Hydrangea_macrophylla_-_Botanical_Garden_in_Kaiserslautern.jpg/640px-Hydrangea_macrophylla_-_Botanical_Garden_in_Kaiserslautern.jpg"
+      },
+      {
+        id: "ulivo", name: "Ulivo in vaso", scientific: "Olea europaea", category: "Esterno", difficulty: "Facile",
+        light: "Sole diretto", soil: "50% terra da giardino, 30% pomice/lapillo, 20% torba",
+        waterSummer: 5, waterWinter: 15, phMin: 6.5, phMax: 8.0, temp: "5–35 °C", humidity: "30–50%",
+        fertilizer: "Granulare a lenta cessione in primavera e autunno",
+        tip: "Drenaggio sul fondo fondamentale: non tollera sottovasi pieni d'acqua.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Olea_europaea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-099.jpg/640px-Olea_europaea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-099.jpg"
+      },
+      {
+        id: "cactus", name: "Cactus a palla", scientific: "Echinocactus grusonii", category: "Succulenta", difficulty: "Facile",
+        light: "Sole diretto", soil: "30% terriccio per cactus, 40% pomice, 30% sabbia grossa/lapillo",
+        waterSummer: 15, waterWinter: 45, phMin: 6.0, phMax: 7.2, temp: "10–35 °C", humidity: "25–40%",
+        fertilizer: "2–3 volte l'anno in primavera/estate",
+        tip: "In inverno, se tenuto al fresco (8–12 °C), sospendi del tutto le irrigazioni per favorire la fioritura.",
+        img: "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "crassula", name: "Albero di giada", scientific: "Crassula ovata", category: "Succulenta", difficulty: "Facile",
+        light: "Sole diretto", soil: "45% terriccio universale, 35% pomice, 20% sabbia silicea",
+        waterSummer: 10, waterWinter: 25, phMin: 6.0, phMax: 7.0, temp: "12–30 °C", humidity: "30–45%",
+        fertilizer: "Per piante grasse ogni 30–40 gg in estate",
+        tip: "Foglie morbide e raggrinzite indicano che è ora di bagnare; foglie turgide indicano di aspettare.",
+        img: "https://images.unsplash.com/photo-1509587584298-0f3b3a3a1797?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "strelitzia", name: "Strelitzia nicolai", scientific: "Strelitzia nicolai", category: "Interno", difficulty: "Media",
+        light: "Indiretta luminosa", soil: "55% terriccio universale, 25% perlite, 20% corteccia",
+        waterSummer: 6, waterWinter: 14, phMin: 5.5, phMax: 6.5, temp: "16–28 °C", humidity: "50–65%",
+        fertilizer: "Ogni 15 gg da aprile a settembre",
+        tip: "Le spaccature naturali delle foglie servono in natura a far passare il vento senza spezzarle.",
+        img: "https://images.unsplash.com/photo-1598880940371-c756e015faf1?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "philodendron", name: "Filodendro scandens", scientific: "Philodendron hederaceum", category: "Interno", difficulty: "Facile",
+        light: "Mezz'ombra", soil: "55% terriccio torboso, 25% perlite, 20% bark fine",
+        waterSummer: 6, waterWinter: 12, phMin: 5.5, phMax: 6.5, temp: "18–27 °C", humidity: "50–65%",
+        fertilizer: "Liquido per verdi ogni 20 gg nella bella stagione",
+        tip: "Perfetto su mensole alte o cestini appesi; puoi taleare facilmente i tralci in acqua.",
+        img: "https://images.unsplash.com/photo-1614594895304-fe7116ac3b58?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "geranio", name: "Geranio zonale", scientific: "Pelargonium zonale", category: "Esterno", difficulty: "Facile",
+        light: "Sole diretto", soil: "65% terriccio per piante fiorite, 20% perlite, 15% argilla",
+        waterSummer: 3, waterWinter: 10, phMin: 6.0, phMax: 7.0, temp: "10–32 °C", humidity: "40–60%",
+        fertilizer: "Per fiorite ogni 10–15 gg da aprile a ottobre",
+        tip: "Rimuovi regolarmente i fiori appassiti per stimolare continuamente nuovi boccioli.",
+        img: "https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "alocasia", name: "Alocasia amazonica", scientific: "Alocasia × amazonica", category: "Interno", difficulty: "Impegnativa",
+        light: "Indiretta luminosa", soil: "45% torba/fibra di cocco, 30% corteccia, 25% perlite",
+        waterSummer: 5, waterWinter: 12, phMin: 5.5, phMax: 6.5, temp: "19–27 °C", humidity: "65–80%",
+        fertilizer: "Diluito al 50% ogni 15 gg in estate",
+        tip: "In inverno può andare in dormienza perdendo le foglie: riduci l'acqua ma non buttare il bulbo.",
+        img: "https://images.unsplash.com/photo-1620127252536-03bdfcf6d5c3?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    const STORAGE_CUSTOM = "verdepratico_custom_plants_v1";
+    const STORAGE_DIARY = "verdepratico_diary_v1";
+    const STORAGE_APIKEY = "verdepratico_gemini_apikey_v1";
+    const STORAGE_MODEL = "verdepratico_gemini_model_v1";
+
+    let customPlants = JSON.parse(localStorage.getItem(STORAGE_CUSTOM) || "[]");
+    let diary = JSON.parse(localStorage.getItem(STORAGE_DIARY) || "[]");
+    let currentSeason = "estate";
+
+    let diaryFilter = "tutte";
+    let photoMode = "identify";
+
+    function setPhotoMode(mode) {
+      photoMode = mode;
+      const bId = document.getElementById("btn-photo-identify");
+      const bDg = document.getElementById("btn-photo-diagnose");
+      if (mode === "identify") {
+        bId.className = "py-2 rounded-lg text-xs font-bold bg-[#2d5a3c] text-white transition";
+        bDg.className = "py-2 rounded-lg text-xs font-bold text-gray-700 hover:bg-white transition";
+      } else {
+        bDg.className = "py-2 rounded-lg text-xs font-bold bg-amber-600 text-white transition";
+        bId.className = "py-2 rounded-lg text-xs font-bold text-gray-700 hover:bg-white transition";
+      }
+      resetPhotoModal();
+    }
+
+    function setDiaryFilter(f) {
+      diaryFilter = f;
+      const bAll = document.getElementById("diary-filter-tutte");
+      const bUrg = document.getElementById("diary-filter-urgenti");
+      if (f === "tutte") {
+        bAll.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#2d5a3c] text-white transition shrink-0";
+        bUrg.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-emerald-200 text-emerald-900 hover:bg-emerald-50 transition shrink-0";
+      } else {
+        bUrg.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-600 text-white transition shrink-0";
+        bAll.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-emerald-200 text-emerald-900 hover:bg-emerald-50 transition shrink-0";
+      }
+      renderDiary();
+    }
+
+    function updateAddImgPreview() {
+      const url = document.getElementById("fImg").value.trim();
+      const wrap = document.getElementById("fImgPreviewWrap");
+      const img = document.getElementById("fImgPreview");
+      if (url) {
+        img.src = url;
+        wrap.classList.remove("hidden");
+      } else {
+        wrap.classList.add("hidden");
+      }
+    }
+
+    function exportBackupJson() {
+      const payload = {
+        app: "VerdePratico",
+        version: 6,
+        exportedAt: new Date().toISOString(),
+        customPlants,
+        diary,
+        realPhotoCache,
+        manualPhotoOverrides
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      const day = new Date().toISOString().slice(0, 10);
+      a.download = `verdepratico-backup-${day}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.customPlants)) {
+            customPlants = data.customPlants;
+            localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(customPlants));
+          }
+          if (Array.isArray(data.diary)) {
+            diary = data.diary;
+            localStorage.setItem(STORAGE_DIARY, JSON.stringify(diary));
+          }
+          if (data.realPhotoCache && typeof data.realPhotoCache === "object") {
+            realPhotoCache = data.realPhotoCache;
+            localStorage.setItem(STORAGE_REAL_PHOTOS, JSON.stringify(realPhotoCache));
+            applyCachedPhotos();
+          }
+          if (data.manualPhotoOverrides && typeof data.manualPhotoOverrides === "object") {
+            manualPhotoOverrides = data.manualPhotoOverrides;
+            localStorage.setItem(STORAGE_MANUAL_PHOTOS, JSON.stringify(manualPhotoOverrides));
+            applyCachedPhotos();
+          }
+          renderCatalog();
+          renderDiary();
+          updateDiaryCount();
+          alert("Backup importato correttamente!");
+        } catch (err) {
+          alert("File JSON non valido: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function openEditPlant(id) {
+      const p = getAllPlants().find(x => x.id === id);
+      if (!p) return;
+      closeModal("detailModal");
+      document.getElementById("addModalTitle").textContent = "Modifica scheda pianta";
+      document.getElementById("fEditId").value = p.id;
+      document.getElementById("fName").value = p.name || "";
+      document.getElementById("fSci").value = p.scientific || "";
+      document.getElementById("fCat").value = p.category || "Interno";
+      document.getElementById("fDiff").value = p.difficulty || "Facile";
+      document.getElementById("fLight").value = p.light || "Indiretta luminosa";
+      document.getElementById("fImg").value = p.img || "";
+      document.getElementById("fSoil").value = p.soil || "";
+      document.getElementById("fWaterSummer").value = p.waterSummer || 5;
+      document.getElementById("fWaterWinter").value = p.waterWinter || 10;
+      document.getElementById("fPhMin").value = p.phMin || 5.5;
+      document.getElementById("fPhMax").value = p.phMax || 6.5;
+      document.getElementById("fTemp").value = p.temp || "18–26 °C";
+      document.getElementById("fHum").value = p.humidity || "50–65%";
+      document.getElementById("fFert").value = p.fertilizer || "";
+      document.getElementById("fTip").value = p.tip || "";
+      updateAddImgPreview();
+      document.getElementById("wikiStatus").classList.add("hidden");
+      document.getElementById("addModal").classList.remove("hidden");
+    }
+
+    async function refreshSingleWikiPhoto(id) {
+      const p = getAllPlants().find(x => x.id === id);
+      if (!p) return;
+      const cleanSci = (p.scientific || p.name).replace("spp.", "").replace("×", "").trim();
+      const url = (await fetchWikiThumb(cleanSci)) || (await fetchWikiThumb(p.name));
+      if (url) {
+        p.img = url;
+        realPhotoCache[p.id] = url;
+        localStorage.setItem(STORAGE_REAL_PHOTOS, JSON.stringify(realPhotoCache));
+        if (p.source === "custom" || p.source === "ai") {
+          const idx = customPlants.findIndex(x => x.id === id);
+          if (idx >= 0) {
+            customPlants[idx].img = url;
+            localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(customPlants));
+          }
+        }
+        renderCatalog();
+        openDetail(id);
+      } else {
+        alert("Nessuna nuova foto trovata su Wikipedia per questa pianta.");
+      }
+    }
+
+    function compressImageFile(file, maxSide = 1024, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSide || height > maxSide) {
+              const ratio = Math.min(maxSide / width, maxSide / height);
+              width = Math.round(width * ratio);
+              height = Math.round(height * ratio);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openDiaryNoteModal(plantId) {
+      const p = getAllPlants().find(x => x.id === plantId);
+      const item = diary.find(d => d.plantId === plantId);
+      if (!p || !item) return;
+      document.getElementById("diaryNoteTitle").textContent = p.name + " • Diario";
+      document.getElementById("dnPlantId").value = plantId;
+      document.getElementById("dnPotCm").value = item.potCm || 20;
+      document.getElementById("dnMaterial").value = item.material || "plastica";
+      document.getElementById("dnNewNote").value = "";
+      const hist = Array.isArray(item.history) ? item.history : [];
+      document.getElementById("dnHistoryList").innerHTML = hist.length
+        ? hist.slice().reverse().slice(0, 8).map(h => {
+            const dStr = new Date(h.date).toLocaleDateString("it-IT");
+            return `<div class="bg-gray-50 rounded-lg px-2.5 py-1.5 border border-gray-100"><strong>${dStr} • ${h.type}:</strong> ${h.text || ""}</div>`;
+          }).join("")
+        : `<p class="text-gray-400">Nessun evento registrato.</p>`;
+      document.getElementById("diaryNoteModal").classList.remove("hidden");
+    }
+
+    function saveDiaryNoteAndSettings() {
+      const plantId = document.getElementById("dnPlantId").value;
+      const item = diary.find(d => d.plantId === plantId);
+      if (!item) return;
+      item.potCm = Number(document.getElementById("dnPotCm").value) || 20;
+      item.material = document.getElementById("dnMaterial").value;
+      const note = document.getElementById("dnNewNote").value.trim();
+      if (note) {
+        if (!Array.isArray(item.history)) item.history = [];
+        item.history.push({ date: new Date().toISOString(), type: "Nota", text: note });
+      }
+      localStorage.setItem(STORAGE_DIARY, JSON.stringify(diary));
+      closeModal("diaryNoteModal");
+      renderDiary();
+    }
+
+    function markFertilized(plantId) {
+      const item = diary.find(d => d.plantId === plantId);
+      if (!item) return;
+      item.lastFertilized = new Date().toISOString();
+      if (!Array.isArray(item.history)) item.history = [];
+      item.history.push({ date: item.lastFertilized, type: "Concimazione", text: "Concimata" });
+      localStorage.setItem(STORAGE_DIARY, JSON.stringify(diary));
+      renderDiary();
+    }
+
+    function openCalcForPlant(plantId) {
+      closeModal("detailModal");
+      switchTab("calcolatore");
+      document.getElementById("calcPlant").value = plantId;
+      const item = diary.find(d => d.plantId === plantId);
+      if (item) {
+        if (item.potCm) document.getElementById("calcPot").value = item.potCm;
+        if (item.material) document.getElementById("calcMaterial").value = item.material;
+      }
+      updateCalculator();
+    }
+
+
+    function getAllPlants() {
+      return [...customPlants, ...BASE_PLANTS];
+    }
+
+    function updateApiKeyIndicator() {
+      const key = (localStorage.getItem(STORAGE_APIKEY) || "").trim();
+      const dot = document.getElementById("apiKeyDot");
+      if (dot) {
+        dot.className = "w-2 h-2 rounded-full " + (key ? "bg-emerald-500" : "bg-red-500");
+      }
+    }
+
+    function switchTab(tab) {
+      ["catalogo", "calcolatore", "diario"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("tab-" + t);
+        if (t === tab) {
+          btn.className = "tab-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-[#2d5a3c] text-white shrink-0";
+        } else {
+          btn.className = "tab-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-emerald-50 text-emerald-900 hover:bg-emerald-100 shrink-0";
+        }
+      });
+      if (tab === "calcolatore") populateCalculator();
+      if (tab === "diario") renderDiary();
+    }
+
+    function phPercent(val) {
+      const clamped = Math.max(4, Math.min(9, Number(val) || 6.5));
+      return ((clamped - 4) / 5) * 100;
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("filterCategory").value;
+      const light = document.getElementById("filterLight").value;
+      const diff = document.getElementById("filterDifficulty").value;
+
+      const all = getAllPlants();
+      document.getElementById("count-catalogo").textContent = all.length;
+
+      const filtered = all.filter(p => {
+        const matchQ = !q || p.name.toLowerCase().includes(q) || (p.scientific || "").toLowerCase().includes(q);
+        const matchCat = cat === "tutte" || p.category === cat;
+        const matchLight = light === "tutte" || p.light === light;
+        const matchDiff = diff === "tutte" || p.difficulty === diff;
+        return matchQ && matchCat && matchLight && matchDiff;
+      });
+
+      const grid = document.getElementById("catalogGrid");
+      const empty = document.getElementById("emptyCatalog");
+
+      if (!filtered.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(p => {
+        const badgeCustom = p.source === "ai"
+          ? `<span class="px-2 py-0.5 rounded-full bg-purple-600 text-white text-[10px] font-bold shadow">AI</span>`
+          : (p.source === "custom" ? `<span class="px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-bold shadow">Personalizzata</span>` : "");
+        const leftPct = phPercent(p.phMin);
+        const widthPct = Math.max(8, phPercent(p.phMax) - leftPct);
+        return `
+          <article onclick="openDetail('${p.id}')" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-emerald-900/10 hover:shadow-md hover:-translate-y-0.5 transition cursor-pointer flex flex-col">
+            <div class="relative h-44 bg-emerald-50 overflow-hidden">
+              <img src="${p.img || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${p.name}" class="w-full h-full object-cover" />
+              <div class="absolute top-2.5 left-2.5 flex gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full bg-white/90 text-[#1f402a] text-[10px] font-bold shadow-sm">${p.category}</span>
+                ${badgeCustom}
+              </div>
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/55 text-white text-[10px] font-medium">${p.difficulty}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <h3 class="font-bold text-base text-[#1f402a] leading-snug">${p.name}</h3>
+              <p class="text-xs italic text-gray-500 mb-2.5">${p.scientific || ""}</p>
+              <p class="text-xs text-gray-700 line-clamp-2 mb-3"><strong>Terriccio:</strong> ${p.soil}</p>
+              <div class="mt-auto space-y-2">
+                <div class="flex items-center justify-between text-xs text-gray-600">
+                  <span>Est: ogni <strong>${p.waterSummer} gg</strong></span>
+                  <span>Inv: ogni <strong>${p.waterWinter} gg</strong></span>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11px] font-semibold text-gray-600 mb-1">
+                    <span>pH acqua consigliato</span>
+                    <span class="text-emerald-800">${Number(p.phMin).toFixed(1)} – ${Number(p.phMax).toFixed(1)}</span>
+                  </div>
+                  <div class="relative h-2 rounded-full ph-bar overflow-hidden">
+                    <div class="absolute top-0 bottom-0 bg-white/75 border-x-2 border-black/70" style="left:${leftPct}%; width:${widthPct}%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openDetail(id) {
+      const p = getAllPlants().find(x => x.id === id);
+      if (!p) return;
+      const inDiary = diary.some(d => d.plantId === p.id);
+      const leftPct = phPercent(p.phMin);
+      const widthPct = Math.max(8, phPercent(p.phMax) - leftPct);
+
+      document.getElementById("detailContent").innerHTML = `
+        <div class="relative h-56 sm:h-64 bg-emerald-900">
+          <img src="${p.img || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${p.name}" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+          <button onclick="closeModal('detailModal')" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center">✕</button>
+          <div class="absolute bottom-4 left-4 right-4 text-white">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-full bg-white/25 backdrop-blur text-[11px] font-semibold">${p.category}</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/25 backdrop-blur text-[11px] font-semibold">${p.difficulty}</span>
+            </div>
+            <h3 class="text-2xl font-bold leading-tight">${p.name}</h3>
+            <p class="text-sm italic text-emerald-100">${p.scientific || ""}</p>
+          </div>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleDiary('${p.id}')" class="flex-1 py-2.5 px-4 rounded-xl font-semibold text-sm transition ${inDiary ? 'bg-red-50 text-red-700 border border-red-200 hover:bg-red-100' : 'bg-[#2d5a3c] text-white hover:bg-[#1f402a]'}">
+              ${inDiary ? "Rimuovi da Le mie piante" : "+ Aggiungi alle mie piante"}
+            </button>
+            <button onclick="openCalcForPlant('${p.id}')" class="py-2.5 px-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[#1f402a] font-semibold text-xs sm:text-sm hover:bg-emerald-100">
+              Calcola dose
+            </button>
+            <button onclick="openPhotoPicker('${p.id}')" class="py-2.5 px-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-700 font-semibold text-xs hover:bg-gray-100" title="Cambia foto (galleria, URL o Wiki)">
+              📷 Foto
+            </button>
+            ${(p.source === "custom" || p.source === "ai") ? `<button onclick="openEditPlant('${p.id}')" class="py-2.5 px-3 rounded-xl border border-emerald-200 text-emerald-800 text-xs font-semibold hover:bg-emerald-50" title="Modifica scheda">✏️</button>` : ""}
+            ${(p.source === "custom" || p.source === "ai") ? `<button onclick="deleteCustomPlant('${p.id}')" class="py-2.5 px-3 rounded-xl border border-red-200 text-red-600 text-sm hover:bg-red-50" title="Elimina dal catalogo">🗑</button>` : ""}
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+            <div class="bg-emerald-50 rounded-xl p-2.5"><div class="text-[10px] text-gray-500 uppercase font-semibold">Luce</div><div class="text-xs font-bold text-[#1f402a] mt-0.5">${p.light}</div></div>
+            <div class="bg-emerald-50 rounded-xl p-2.5"><div class="text-[10px] text-gray-500 uppercase font-semibold">Estate</div><div class="text-xs font-bold text-[#1f402a] mt-0.5">Ogni ${p.waterSummer} gg</div></div>
+            <div class="bg-emerald-50 rounded-xl p-2.5"><div class="text-[10px] text-gray-500 uppercase font-semibold">Inverno</div><div class="text-xs font-bold text-[#1f402a] mt-0.5">Ogni ${p.waterWinter} gg</div></div>
+            <div class="bg-emerald-50 rounded-xl p-2.5"><div class="text-[10px] text-gray-500 uppercase font-semibold">Temperatura</div><div class="text-xs font-bold text-[#1f402a] mt-0.5">${p.temp}</div></div>
+          </div>
+
+          <div class="bg-gray-50 rounded-xl p-3.5 border border-gray-100">
+            <div class="text-xs font-bold text-[#1f402a] mb-1">Terriccio consigliato</div>
+            <p class="text-sm text-gray-700">${p.soil}</p>
+          </div>
+
+          <div class="bg-gray-50 rounded-xl p-3.5 border border-gray-100">
+            <div class="flex justify-between text-xs font-bold text-[#1f402a] mb-1.5">
+              <span>Range pH acqua consigliato</span>
+              <span>${Number(p.phMin).toFixed(1)} – ${Number(p.phMax).toFixed(1)}</span>
+            </div>
+            <div class="relative h-3 rounded-full ph-bar overflow-hidden mb-1">
+              <div class="absolute top-0 bottom-0 bg-white/70 border-x-2 border-black" style="left:${leftPct}%; width:${widthPct}%;"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-gray-500"><span>Acido (4.0)</span><span>Neutro (6.5–7.0)</span><span>Alcalino (9.0)</span></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="bg-gray-50 rounded-xl p-3 border border-gray-100"><strong class="text-xs text-[#1f402a] block mb-0.5">Umidità ideale</strong>${p.humidity || "50–60%"}</div>
+            <div class="bg-gray-50 rounded-xl p-3 border border-gray-100"><strong class="text-xs text-[#1f402a] block mb-0.5">Concimazione</strong>${p.fertilizer || "Ogni 15–20 gg in primavera/estate"}</div>
+          </div>
+
+          <div class="bg-amber-50 rounded-xl p-3.5 border border-amber-200 text-sm text-amber-950">
+            <strong class="text-xs uppercase tracking-wide block mb-1">Consiglio pratico</strong>
+            ${p.tip || "Controlla sempre l'umidità dei primi centimetri di terriccio prima di irrigare."}
+          </div>
+        </div>
+      `;
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    function deleteCustomPlant(id) {
+      if (!confirm("Vuoi eliminare questa pianta personalizzata dal catalogo?")) return;
+      customPlants = customPlants.filter(p => p.id !== id);
+      diary = diary.filter(d => d.plantId !== id);
+      localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(customPlants));
+      localStorage.setItem(STORAGE_DIARY, JSON.stringify(diary));
+      closeModal("detailModal");
+      renderCatalog();
+      updateDiaryCount();
+    }
+
+    // Calcolatore
+    function populateCalculator() {
+      const sel = document.getElementById("calcPlant");
+      const current = sel.value;
+      sel.innerHTML = getAllPlants().map(p => `<option value="${p.id}">${p.name} (${p.category})</option>`).join("");
+      if (current && getAllPlants().some(p => p.id === current)) sel.value = current;
+      updateCalculator();
+    }
+
+    function setSeason(s) {
+      currentSeason = s;
+      const eBtn = document.getElementById("btn-season-estate");
+      const iBtn = document.getElementById("btn-season-inverno");
+      if (s === "estate") {
+        eBtn.className = "py-2 rounded-xl border font-semibold text-sm bg-[#2d5a3c] text-white border-[#2d5a3c]";
+        iBtn.className = "py-2 rounded-xl border font-semibold text-sm bg-white text-gray-700 border-gray-200";
+      } else {
+        iBtn.className = "py-2 rounded-xl border font-semibold text-sm bg-[#2d5a3c] text-white border-[#2d5a3c]";
+        eBtn.className = "py-2 rounded-xl border font-semibold text-sm bg-white text-gray-700 border-gray-200";
+      }
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const id = document.getElementById("calcPlant").value;
+      const pot = Number(document.getElementById("calcPot").value);
+      const material = document.getElementById("calcMaterial").value;
+      document.getElementById("calcPotVal").textContent = pot + " cm";
+
+      const p = getAllPlants().find(x => x.id === id) || getAllPlants()[0];
+      if (!p) return;
+
+      const baseVolMl = Math.round(Math.pow(pot / 20, 2.3) * 450);
+      const adjVol = p.category === "Succulenta" ? Math.round(baseVolMl * 0.65) : baseVolMl;
+      let freq = currentSeason === "estate" ? Number(p.waterSummer) : Number(p.waterWinter);
+      if (material === "terracotta") freq = Math.max(1, Math.round(freq * 0.8));
+
+      document.getElementById("calcResult").innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center mb-3">
+          <div class="bg-white rounded-xl p-3 shadow-sm">
+            <div class="text-[11px] text-gray-500 uppercase font-semibold">Dose stimata</div>
+            <div class="text-2xl font-bold text-[#1f402a]">~${adjVol >= 1000 ? (adjVol/1000).toFixed(2) + ' L' : adjVol + ' ml'}</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 shadow-sm">
+            <div class="text-[11px] text-gray-500 uppercase font-semibold">Frequenza</div>
+            <div class="text-2xl font-bold text-[#1f402a]">Ogni ${freq} gg</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 shadow-sm">
+            <div class="text-[11px] text-gray-500 uppercase font-semibold">pH acqua ideale</div>
+            <div class="text-2xl font-bold text-[#1f402a]">${Number(p.phMin).toFixed(1)}–${Number(p.phMax).toFixed(1)}</div>
+          </div>
+        </div>
+        <p class="text-xs text-emerald-950 mb-1.5"><strong>Substrato consigliato:</strong> ${p.soil}</p>
+        ${pot > 35 ? `<p class="text-xs text-amber-900 bg-amber-100/80 border border-amber-200 rounded-lg px-2.5 py-1.5 mb-1.5"><strong>Vaso grande (${pot} cm):</strong> verifica l'umidità in profondità con un dito o uno stecco prima di irrigare.</p>` : ""}
+        <p class="text-xs text-emerald-950"><strong>Nota pratica:</strong> Bagna fino a veder uscire qualche goccia dai fori di scolo, poi svuota il sottovaso dopo 15 minuti.</p>
+      `;
+      updatePhAndSubstrateTool(p);
+    }
+
+    // Diario
+    function updateDiaryCount() {
+      document.getElementById("count-diario").textContent = diary.length;
+    }
+
+    function toggleDiary(plantId) {
+      const idx = diary.findIndex(d => d.plantId === plantId);
+      if (idx >= 0) {
+        diary.splice(idx, 1);
+      } else {
+        diary.push({ plantId, lastWatered: null });
+      }
+      localStorage.setItem(STORAGE_DIARY, JSON.stringify(diary));
+      updateDiaryCount();
+      openDetail(plantId);
+      renderDiary();
+    }
+
+    function markWatered(plantId) {
+      const item = diary.find(d => d.plantId === plantId);
+      if (item) {
+        item.lastWatered = new Date().toISOString();
+        if (!Array.isArray(item.history)) item.history = [];
+        item.history.push({ date: item.lastWatered, type: "Irrigazione", text: "Irrigata" });
+        localStorage.setItem(STORAGE_DIARY, JSON.stringify(diary));
+        renderDiary();
+      }
+    }
+
+    function daysSince(iso) {
+      if (!iso) return null;
+      const diff = Date.now() - new Date(iso).getTime();
+      return Math.floor(diff / (1000 * 60 * 60 * 24));
+    }
+
+    function renderDiary() {
+      updateDiaryCount();
+      const grid = document.getElementById("diaryGrid");
+      const empty = document.getElementById("emptyDiary");
+      if (!diary.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+      const all = getAllPlants();
+      let items = diary.map(d => {
+        const p = all.find(x => x.id === d.plantId);
+        if (!p) return null;
+        const days = daysSince(d.lastWatered);
+        const freq = currentSeason === "estate" ? Number(p.waterSummer) : Number(p.waterWinter);
+        const remaining = days === null ? 0 : freq - days;
+        const due = remaining <= 0;
+        return { d, p, days, remaining, due };
+      }).filter(Boolean);
+
+      if (diaryFilter === "urgenti") {
+        items = items.filter(x => x.due);
+      }
+      items.sort((a, b) => a.remaining - b.remaining);
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-emerald-200 p-8 text-center text-sm text-gray-500">Ottimo! Nessuna pianta da bagnare oggi.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(({ d, p, days, remaining, due }) => {
+        let countdownBadge = "";
+        if (days === null) {
+          countdownBadge = `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Da registrare</span>`;
+        } else if (remaining < 0) {
+          countdownBadge = `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-bold">In ritardo di ${Math.abs(remaining)} gg</span>`;
+        } else if (remaining === 0) {
+          countdownBadge = `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Scade oggi!</span>`;
+        } else {
+          countdownBadge = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Tra ${remaining} gg</span>`;
+        }
+        const fertDays = daysSince(d.lastFertilized);
+        const fertText = fertDays === null ? "mai" : (fertDays === 0 ? "oggi" : `${fertDays} gg fa`);
+        return `
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border ${due ? 'border-amber-300' : 'border-emerald-900/10'} flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <img src="${p.img || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" onclick="openDetail('${p.id}')" class="w-16 h-16 rounded-xl object-cover cursor-pointer shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 onclick="openDetail('${p.id}')" class="font-bold text-sm text-[#1f402a] truncate cursor-pointer">${p.name}</h4>
+                  ${countdownBadge}
+                </div>
+                <p class="text-[11px] text-gray-500 mt-0.5">Ultima acqua: ${days === null ? "mai" : (days === 0 ? "oggi" : days + " gg fa")} • Concime: ${fertText}</p>
+                <p class="text-[11px] text-gray-500">Vaso: <strong>${d.potCm || 20} cm</strong> (${d.material || "plastica"}) • pH ${Number(p.phMin).toFixed(1)}–${Number(p.phMax).toFixed(1)}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="markWatered('${p.id}')" class="py-1.5 rounded-lg bg-[#2d5a3c] hover:bg-[#1f402a] text-white text-[11px] font-semibold">💧 Irrigata</button>
+              <button onclick="markFertilized('${p.id}')" class="py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#1f402a] text-[11px] font-semibold">🧪 Concime</button>
+              <button onclick="openDiaryNoteModal('${p.id}')" class="py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 text-[11px] font-semibold">📝 Nota/Vaso</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Modali
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function openAddModal() {
+      document.getElementById("addModalTitle").textContent = "Aggiungi una nuova pianta";
+      document.getElementById("fEditId").value = "";
+      document.getElementById("addPlantForm").reset();
+      document.getElementById("fImgPreviewWrap").classList.add("hidden");
+      document.getElementById("wikiStatus").classList.add("hidden");
+      document.getElementById("addModal").classList.remove("hidden");
+    }
+
+    async function searchWikipedia() {
+      const q = document.getElementById("wikiQuery").value.trim();
+      const status = document.getElementById("wikiStatus");
+      if (!q) return;
+      status.classList.remove("hidden");
+      status.className = "text-xs rounded-xl p-2.5 bg-emerald-50 text-emerald-800 border border-emerald-200";
+      status.textContent = "Ricerca su Wikipedia in corso...";
+      try {
+        const res = await fetch(`https://it.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(q)}`);
+        if (!res.ok) throw new Error("Pagina non trovata su Wikipedia IT.");
+        const data = await res.json();
+        document.getElementById("fName").value = data.title || q;
+        document.getElementById("fSci").value = data.description || "";
+        if (data.thumbnail && data.thumbnail.source) {
+          document.getElementById("fImg").value = data.thumbnail.source;
+          updateAddImgPreview();
+        }
+        if (data.extract) {
+          document.getElementById("fTip").value = data.extract.slice(0, 220) + (data.extract.length > 220 ? "..." : "");
+        }
+        status.textContent = "Dati recuperati! Verifica i parametri agronomici e salva nel catalogo.";
+      } catch (e) {
+        status.className = "text-xs rounded-xl p-2.5 bg-amber-50 text-amber-900 border border-amber-200";
+        status.textContent = "Non trovata automaticamente: puoi compilare comunque i campi qui sotto e salvare.";
+        document.getElementById("fName").value = q;
+      }
+    }
+
+    function saveCustomPlant(e) {
+      e.preventDefault();
+      const editId = document.getElementById("fEditId").value;
+      const existing = editId ? customPlants.find(x => x.id === editId) : null;
+      const plant = {
+        id: editId || ("custom_" + Date.now()),
+        source: existing ? existing.source : "custom",
+        name: document.getElementById("fName").value.trim(),
+        scientific: document.getElementById("fSci").value.trim(),
+        category: document.getElementById("fCat").value,
+        difficulty: document.getElementById("fDiff").value,
+        light: document.getElementById("fLight").value,
+        img: document.getElementById("fImg").value.trim() || FALLBACK_IMG,
+        soil: document.getElementById("fSoil").value.trim(),
+        waterSummer: Number(document.getElementById("fWaterSummer").value) || 5,
+        waterWinter: Number(document.getElementById("fWaterWinter").value) || 10,
+        phMin: Number(document.getElementById("fPhMin").value) || 5.5,
+        phMax: Number(document.getElementById("fPhMax").value) || 6.5,
+        temp: document.getElementById("fTemp").value.trim() || "18–26 °C",
+        humidity: document.getElementById("fHum").value.trim() || "50–65%",
+        fertilizer: document.getElementById("fFert").value.trim(),
+        tip: document.getElementById("fTip").value.trim()
+      };
+      if (existing) { const i = customPlants.findIndex(x => x.id === editId); customPlants[i] = plant; } else { customPlants.unshift(plant); }
+      localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(customPlants));
+      closeModal("addModal");
+      document.getElementById("addPlantForm").reset();
+      renderCatalog();
+    }
+
+    // API Key Modal
+    function openApiKeyModal() {
+      document.getElementById("apiKeyInput").value = localStorage.getItem(STORAGE_APIKEY) || "";
+      const savedModel = localStorage.getItem(STORAGE_MODEL) || "gemini-3.5-flash-lite";
+      document.getElementById("apiModelSelect").value = (savedModel === "gemini-2.5-flash" || savedModel === "gemini-2.0-flash") ? "gemini-3.5-flash-lite" : savedModel;
+      document.getElementById("apiKeyModal").classList.remove("hidden");
+    }
+
+    function toggleApiVisibility() {
+      const inp = document.getElementById("apiKeyInput");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function saveApiKey() {
+      const key = document.getElementById("apiKeyInput").value.trim();
+      const model = document.getElementById("apiModelSelect").value;
+      if (key) localStorage.setItem(STORAGE_APIKEY, key);
+      localStorage.setItem(STORAGE_MODEL, model);
+      updateApiKeyIndicator();
+      closeModal("apiKeyModal");
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem(STORAGE_APIKEY);
+      document.getElementById("apiKeyInput").value = "";
+      updateApiKeyIndicator();
+      closeModal("apiKeyModal");
+    }
+
+    // Foto AI
+    function openPhotoModal() {
+      resetPhotoModal();
+      const key = (localStorage.getItem(STORAGE_APIKEY) || "").trim();
+      document.getElementById("noApiWarning").classList.toggle("hidden", !!key);
+      document.getElementById("photoModal").classList.remove("hidden");
+    }
+
+    function resetPhotoModal() {
+      document.getElementById("photoPreviewWrap").classList.add("hidden");
+      document.getElementById("photoLoading").classList.add("hidden");
+      document.getElementById("photoError").classList.add("hidden");
+      document.getElementById("photoResult").classList.add("hidden");
+      document.getElementById("photoErrorDetails").classList.add("hidden");
+      const dBox = document.getElementById("photoDiagnosisResult");
+      if (dBox) dBox.classList.add("hidden");
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      resetPhotoModal();
+
+      const dataUrl = await compressImageFile(file, 1024, 0.8);
+      document.getElementById("photoPreview").src = dataUrl;
+      document.getElementById("photoPreviewWrap").classList.remove("hidden");
+      document.getElementById("aiImgData").value = dataUrl;
+
+      const apiKey = (localStorage.getItem(STORAGE_APIKEY) || "").trim();
+      const model = localStorage.getItem(STORAGE_MODEL) || "gemini-3.5-flash-lite";
+
+      if (!apiKey) {
+        document.getElementById("noApiWarning").classList.remove("hidden");
+        document.getElementById("photoError").classList.remove("hidden");
+        document.getElementById("photoErrorText").textContent = "Chiave API mancante. Configura la tua chiave Google AI Studio per analizzare la foto.";
+        return;
+      }
+
+      document.getElementById("photoLoading").classList.remove("hidden");
+
+      try {
+        const base64Data = dataUrl.split(",")[1];
+        const mimeType = "image/jpeg";
+        if (photoMode === "diagnose") {
+          const diagPrompt = `Sei un agronomo fitopatologo. Analizza lo stato di salute della pianta in foto e rispondi in italiano chiaro, conciso e pratico con:
+1) Stato generale
+2) Problemi visibili (foglie gialle, secche, marciume, parassiti, carenze) o se sembra sana
+3) Azioni immediate consigliate (irrigazione, luce, trattamenti).`;
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: diagPrompt }, { inline_data: { mime_type: mimeType, data: base64Data } }] }]
+            })
+          });
+          const rawText = await resp.text();
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${rawText.slice(0, 260)}`);
+          const jsonResp = JSON.parse(rawText);
+          const diagText = jsonResp?.candidates?.[0]?.content?.parts?.[0]?.text || "Nessuna risposta ricevuta.";
+          document.getElementById("photoLoading").classList.add("hidden");
+          const dBox = document.getElementById("photoDiagnosisResult");
+          dBox.innerHTML = `<div class="font-bold text-[#1f402a] mb-1">Diagnosi rapida AI</div><div class="whitespace-pre-line text-xs leading-relaxed">${diagText}</div>`;
+          dBox.classList.remove("hidden");
+          return;
+        }
+
+        const prompt = `Sei un agronomo esperto. Identifica la pianta nella foto e rispondi ESCLUSIVAMENTE con un oggetto JSON valido (senza backtick markdown) con queste chiavi esatte:
+{
+  "name": "nome comune in italiano",
+  "scientific": "nome scientifico",
+  "category": "Interno oppure Esterno oppure Succulenta oppure Aromatica oppure Frutta",
+  "difficulty": "Facile oppure Media oppure Impegnativa",
+  "light": "Indiretta luminosa oppure Sole diretto oppure Mezz'ombra",
+  "soil": "formula percentuale terriccio consigliato",
+  "waterSummer": numero intero giorni tra irrigazioni in estate,
+  "waterWinter": numero intero giorni tra irrigazioni in inverno,
+  "phMin": numero decimale es 5.5,
+  "phMax": numero decimale es 6.5,
+  "temp": "es 18-26 °C",
+  "humidity": "es 55-70%",
+  "fertilizer": "concimazione consigliata",
+  "tip": "consiglio pratico sintetico"
+}`;
+
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: mimeType, data: base64Data } }
+              ]
+            }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+
+        const rawText = await resp.text();
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}: ${rawText.slice(0, 260)}`);
+        }
+
+        const jsonResp = JSON.parse(rawText);
+        const text = jsonResp?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const cleaned = text.replace(/```json|```/g, "").trim();
+        const plant = JSON.parse(cleaned);
+
+        document.getElementById("aiName").value = plant.name || "";
+        document.getElementById("aiSci").value = plant.scientific || "";
+        document.getElementById("aiCat").value = ["Interno","Esterno","Succulenta","Aromatica","Frutta"].includes(plant.category) ? plant.category : "Interno";
+        document.getElementById("aiLight").value = ["Indiretta luminosa","Sole diretto","Mezz'ombra"].includes(plant.light) ? plant.light : "Indiretta luminosa";
+        document.getElementById("aiSoil").value = plant.soil || "50% terriccio universale, 25% perlite, 25% corteccia";
+        document.getElementById("aiWaterSummer").value = plant.waterSummer || 5;
+        document.getElementById("aiWaterWinter").value = plant.waterWinter || 10;
+        document.getElementById("aiPhMin").value = plant.phMin || 5.5;
+        document.getElementById("aiPhMax").value = plant.phMax || 6.5;
+        document.getElementById("aiTemp").value = plant.temp || "18–26 °C";
+        document.getElementById("aiHum").value = plant.humidity || "50–65%";
+        document.getElementById("aiFert").value = plant.fertilizer || "";
+        document.getElementById("aiTip").value = plant.tip || "";
+
+        document.getElementById("photoLoading").classList.add("hidden");
+        document.getElementById("photoResult").classList.remove("hidden");
+      } catch (err) {
+        document.getElementById("photoLoading").classList.add("hidden");
+        document.getElementById("photoError").classList.remove("hidden");
+        document.getElementById("photoErrorText").textContent = "Si è verificato un errore durante l'analisi della foto.";
+        const details = document.getElementById("photoErrorDetails");
+        details.textContent = err.message || String(err);
+        details.classList.remove("hidden");
+      }
+    }
+
+    function saveAiPlant() {
+      const plant = {
+        id: "ai_" + Date.now(),
+        source: "ai",
+        name: document.getElementById("aiName").value.trim() || "Pianta riconosciuta",
+        scientific: document.getElementById("aiSci").value.trim(),
+        category: document.getElementById("aiCat").value,
+        difficulty: "Media",
+        light: document.getElementById("aiLight").value,
+        img: document.getElementById("aiImgData").value || FALLBACK_IMG,
+        soil: document.getElementById("aiSoil").value.trim(),
+        waterSummer: Number(document.getElementById("aiWaterSummer").value) || 5,
+        waterWinter: Number(document.getElementById("aiWaterWinter").value) || 10,
+        phMin: Number(document.getElementById("aiPhMin").value) || 5.5,
+        phMax: Number(document.getElementById("aiPhMax").value) || 6.5,
+        temp: document.getElementById("aiTemp").value.trim(),
+        humidity: document.getElementById("aiHum").value.trim(),
+        fertilizer: document.getElementById("aiFert").value.trim(),
+        tip: document.getElementById("aiTip").value.trim()
+      };
+      customPlants.unshift(plant);
+      localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(customPlants));
+      closeModal("photoModal");
+      renderCatalog();
+    }
+
+
+    // === AUTO-FETCH FOTO REALI DA WIKIPEDIA + OVERRIDE MANUALE ===
+    const STORAGE_REAL_PHOTOS = "verdepratico_real_photos_v1";
+    const STORAGE_MANUAL_PHOTOS = "verdepratico_manual_photos_v1";
+    let realPhotoCache = JSON.parse(localStorage.getItem(STORAGE_REAL_PHOTOS) || "{}");
+    let manualPhotoOverrides = JSON.parse(localStorage.getItem(STORAGE_MANUAL_PHOTOS) || "{}");
+
+    function applyCachedPhotos() {
+      BASE_PLANTS.forEach(p => {
+        if (manualPhotoOverrides[p.id]) {
+          p.img = manualPhotoOverrides[p.id];
+        } else if (realPhotoCache[p.id]) {
+          p.img = realPhotoCache[p.id];
+        }
+      });
+      customPlants.forEach(p => {
+        if (manualPhotoOverrides[p.id]) {
+          p.img = manualPhotoOverrides[p.id];
+        }
+      });
+    }
+
+    let ppTempDataUrl = "";
+
+    function handlePickerImgError() {
+      const img = document.getElementById("ppPreview");
+      const warn = document.getElementById("ppUrlWarning");
+      if (img && img.src !== FALLBACK_IMG) {
+        img.src = FALLBACK_IMG;
+      }
+      if (warn) warn.classList.remove("hidden");
+    }
+
+    function applyPlantPhotoOverride(plantId, url) {
+      const all = getAllPlants();
+      const p = all.find(x => x.id === plantId);
+      if (p) p.img = url;
+      manualPhotoOverrides[plantId] = url;
+      try {
+        localStorage.setItem(STORAGE_MANUAL_PHOTOS, JSON.stringify(manualPhotoOverrides));
+      } catch (err) {
+        delete manualPhotoOverrides[plantId];
+        alert("Immagine troppo grande per la cache locale: prova con un URL o una foto più leggera.");
+        return false;
+      }
+      const cIdx = customPlants.findIndex(x => x.id === plantId);
+      if (cIdx >= 0) {
+        customPlants[cIdx].img = url;
+        localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(customPlants));
+      }
+      return true;
+    }
+
+    function openPhotoPicker(plantId) {
+      const p = getAllPlants().find(x => x.id === plantId);
+      if (!p) return;
+      ppTempDataUrl = "";
+      document.getElementById("ppPlantId").value = plantId;
+      document.getElementById("photoPickerTitle").textContent = "Foto • " + p.name;
+      document.getElementById("ppUrlWarning").classList.add("hidden");
+      const isManual = !!manualPhotoOverrides[plantId];
+      const badge = document.getElementById("ppSourceBadge");
+      badge.textContent = isManual ? "Foto personalizzata" : "Foto catalog/Wiki";
+      badge.classList.remove("hidden");
+      const isData = (p.img || "").startsWith("data:");
+      document.getElementById("ppUrlInput").value = isData ? "" : (p.img || "");
+      document.getElementById("ppPreview").src = p.img || FALLBACK_IMG;
+      document.getElementById("photoPickerModal").classList.remove("hidden");
+    }
+
+    function previewPickerUrl() {
+      const url = document.getElementById("ppUrlInput").value.trim();
+      ppTempDataUrl = "";
+      document.getElementById("ppUrlWarning").classList.add("hidden");
+      if (url) {
+        document.getElementById("ppPreview").src = url;
+      }
+    }
+
+    async function handlePickerGalleryFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      document.getElementById("ppUrlWarning").classList.add("hidden");
+      const compressed = await compressImageFile(file, 900, 0.8);
+      ppTempDataUrl = compressed;
+      document.getElementById("ppUrlInput").value = "";
+      document.getElementById("ppPreview").src = compressed;
+      event.target.value = "";
+    }
+
+    function savePickedPhoto() {
+      const plantId = document.getElementById("ppPlantId").value;
+      const urlInput = document.getElementById("ppUrlInput").value.trim();
+      const finalUrl = ppTempDataUrl || urlInput;
+      if (!finalUrl) {
+        alert("Scegli una foto dalla galleria o incolla un URL valido.");
+        return;
+      }
+      if (!applyPlantPhotoOverride(plantId, finalUrl)) return;
+      closeModal("photoPickerModal");
+      renderCatalog();
+      renderDiary();
+      openDetail(plantId);
+    }
+
+    async function resetPickerToWiki() {
+      const plantId = document.getElementById("ppPlantId").value;
+      delete manualPhotoOverrides[plantId];
+      localStorage.setItem(STORAGE_MANUAL_PHOTOS, JSON.stringify(manualPhotoOverrides));
+      delete realPhotoCache[plantId];
+      localStorage.setItem(STORAGE_REAL_PHOTOS, JSON.stringify(realPhotoCache));
+      await refreshSingleWikiPhoto(plantId);
+      closeModal("photoPickerModal");
+    }
+
+    async function fetchWikiThumb(query) {
+      const langs = ["it", "en"];
+      for (const lang of langs) {
+        try {
+          const res = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data.thumbnail && data.thumbnail.source) {
+            return data.thumbnail.source;
+          }
+          if (data.originalimage && data.originalimage.source) {
+            return data.originalimage.source;
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    async function syncAllRealPhotos() {
+      applyCachedPhotos();
+      renderCatalog();
+      let updated = false;
+      for (const p of BASE_PLANTS) {
+        if (manualPhotoOverrides[p.id] || realPhotoCache[p.id]) continue;
+        const cleanSci = (p.scientific || p.name).replace("spp.", "").replace("×", "").trim();
+        const url = (await fetchWikiThumb(cleanSci)) || (await fetchWikiThumb(p.name));
+        if (url) {
+          realPhotoCache[p.id] = url;
+          p.img = url;
+          updated = true;
+          renderCatalog();
+        }
+      }
+      if (updated) {
+        localStorage.setItem(STORAGE_REAL_PHOTOS, JSON.stringify(realPhotoCache));
+      }
+    }
+
+    // === pH, CORREZIONE ACQUA & RICETTE SUBSTRATI ===
+    const SUBSTRATE_RECIPES = {
+      Interno: [
+        { title: "Aroide / Foglie ampie", mix: "50% torba/fibra di cocco, 25% bark di pino, 25% perlite", note: "Massima aerazione radicale, zero ristagni." },
+        { title: "Universale alleggerito", mix: "60% terriccio universale, 25% perlite/pomice, 15% humus", note: "Equilibrio tra ritenzione e drenaggio." }
+      ],
+      Succulenta: [
+        { title: "Minerale drenante", mix: "40% pomice, 30% lapillo/sabbia grossa, 30% terriccio cactus", note: "Asciugatura rapida per evitare marciumi." }
+      ],
+      Esterno: [
+        { title: "Acidofila (Ortensie/Camelia)", mix: "60% terriccio acidofile, 25% corteccia fine, 15% perlite", note: "Mantiene pH basso e struttura soffice." },
+        { title: "Mediterraneo / Vaso", mix: "50% terra/universale, 30% pomice/lapillo, 20% stallatico maturo", note: "Ottimo drenaggio per ulivo e arbusti." }
+      ],
+      Aromatica: [
+        { title: "Orto & Aromatiche", mix: "60% terriccio aromatiche, 25% compost/humus, 15% perlite", note: "Per rosmarino/lavanda alza la frazione minerale al 40%." }
+      ],
+      Frutta: [
+        { title: "Agrumi & Fruttiferi in vaso", mix: "50% terriccio agrumi, 30% pomice/lapillo, 20% stallatico maturo", note: "Favorisce ossigenazione e microelementi." }
+      ]
+    };
+
+    function updatePhAndSubstrateTool(selectedPlant) {
+      const phBox = document.getElementById("phAdviceBox");
+      const subBox = document.getElementById("substrateRecipeBox");
+      const tapInput = document.getElementById("tapPhInput");
+      if (!phBox || !subBox || !tapInput) return;
+
+      const id = document.getElementById("calcPlant")?.value;
+      const p = selectedPlant || getAllPlants().find(x => x.id === id) || getAllPlants()[0];
+      if (!p) return;
+
+      const tapPh = Math.max(4, Math.min(9, Number(tapInput.value) || 7.2));
+      const minPh = Number(p.phMin) || 5.5;
+      const maxPh = Number(p.phMax) || 6.5;
+
+      let statusClass = "bg-emerald-50 border-emerald-200 text-emerald-950";
+      let headline = "Acqua già compatibile con il range ideale.";
+      let action = "Puoi irrigare direttamente verificando solo la temperatura ambiente.";
+
+      if (tapPh > maxPh + 0.4) {
+        statusClass = "bg-amber-50 border-amber-300 text-amber-950";
+        headline = `Acqua troppo alcalina (+${(tapPh - maxPh).toFixed(1)} pH sopra il massimo).`;
+        action = "Usa acqua piovana, osmotica o filtrata. Per piante acidofile/da interno valuta micro-correzioni con acido citrico (testando sempre con pH-metro/strisce) e attenzione alla clorosi ferrica.";
+      } else if (tapPh < minPh - 0.4) {
+        statusClass = "bg-sky-50 border-sky-200 text-sky-950";
+        headline = `Acqua più acida del range (${(minPh - tapPh).toFixed(1)} pH sotto il minimo).`;
+        action = "Accettabile per brevi periodi; se usi acqua molto acida o demineralizzata, integra microelementi o alterna con acqua di rubinetto decantata.";
+      }
+
+      phBox.className = `rounded-xl p-3.5 text-xs leading-relaxed border ${statusClass}`;
+      phBox.innerHTML = `
+        <div class="font-bold mb-1">${headline}</div>
+        <p class="mb-1">${action}</p>
+        <p class="text-[11px] opacity-80"><strong>Nota:</strong> la decantazione riduce il cloro, non abbassa in modo significativo il pH/bicarbonati. Range ${p.name}: <strong>${minPh.toFixed(1)}–${maxPh.toFixed(1)}</strong>.</p>
+      `;
+
+      const recipes = SUBSTRATE_RECIPES[p.category] || SUBSTRATE_RECIPES.Interno;
+      const customCard = `
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3">
+          <div class="font-bold text-[#1f402a] mb-0.5">Scheda ${p.name}</div>
+          <p class="text-gray-700 mb-1">${p.soil}</p>
+          <p class="text-[11px] text-emerald-800">Umidità: ${p.humidity || "50–65%"}</p>
+        </div>
+      `;
+      const recipeCards = recipes.map(r => `
+        <div class="rounded-xl border border-gray-200 bg-gray-50 p-3">
+          <div class="font-bold text-[#1f402a] mb-0.5">${r.title}</div>
+          <p class="text-gray-700 mb-1">${r.mix}</p>
+          <p class="text-[11px] text-gray-500">${r.note}</p>
+        </div>
+      `).join("");
+      subBox.innerHTML = customCard + recipeCards;
+    }
+
+    // === NOTIFICHE AUTOMATICHE IRRIGAZIONE URGENTE ===
+    const STORAGE_NOTIF_AUTO = "verdepratico_notif_auto_v1";
+    const STORAGE_NOTIF_LOG = "verdepratico_notif_last_day_v1";
+    let notifIntervalId = null;
+
+    function getUrgentWateringPlants() {
+      const all = getAllPlants();
+      return diary.map(d => {
+        const p = all.find(x => x.id === d.plantId);
+        if (!p) return null;
+        const days = daysSince(d.lastWatered);
+        const freq = currentSeason === "estate" ? Number(p.waterSummer) : Number(p.waterWinter);
+        const remaining = days === null ? 0 : freq - days;
+        if (remaining <= 0) return { p, days, remaining };
+        return null;
+      }).filter(Boolean);
+    }
+
+    function updateNotificationUI() {
+      const autoEnabled = localStorage.getItem(STORAGE_NOTIF_AUTO) === "1";
+      const toggle = document.getElementById("notifAutoToggle");
+      const badge = document.getElementById("notifStatusBadge");
+      if (toggle) toggle.checked = autoEnabled;
+      if (!badge) return;
+
+      if (!("Notification" in window)) {
+        badge.textContent = "Non supportate";
+        badge.className = "px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-[10px] font-semibold";
+        return;
+      }
+      if (Notification.permission === "denied") {
+        badge.textContent = "Bloccate dal browser";
+        badge.className = "px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-semibold";
+      } else if (autoEnabled && Notification.permission === "granted") {
+        badge.textContent = "Attive (auto)";
+        badge.className = "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-semibold";
+      } else if (Notification.permission === "granted") {
+        badge.textContent = "Permesso OK (manuale)";
+        badge.className = "px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-semibold";
+      } else {
+        badge.textContent = "Disattivate";
+        badge.className = "px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-[10px] font-semibold";
+      }
+    }
+
+    function toggleAutoNotifications(enabled) {
+      localStorage.setItem(STORAGE_NOTIF_AUTO, enabled ? "1" : "0");
+      if (enabled) {
+        requestAndTestNotifications(true);
+        startNotificationScheduler();
+      } else {
+        stopNotificationScheduler();
+      }
+      updateNotificationUI();
+    }
+
+    async function requestAndTestNotifications(silentIfNone = false) {
+      if (!("Notification" in window)) {
+        alert("Questo browser non supporta le Web Notifications. Usa il tasto .ics per il calendario.");
+        return;
+      }
+      let perm = Notification.permission;
+      if (perm === "default") {
+        perm = await Notification.requestPermission();
+      }
+      updateNotificationUI();
+      if (perm !== "granted") {
+        alert("Permesso notifiche non concesso. Controlla le impostazioni del browser per questo sito.");
+        return;
+      }
+      const urgent = getUrgentWateringPlants();
+      if (!urgent.length) {
+        if (!silentIfNone) {
+          new Notification("VerdePratico", { body: "Nessuna pianta urgente da bagnare oggi." });
+        }
+        return;
+      }
+      const names = urgent.slice(0, 4).map(u => u.p.name).join(", ");
+      const extra = urgent.length > 4 ? ` (+${urgent.length - 4})` : "";
+      new Notification(`VerdePratico: ${urgent.length} piante da bagnare`, {
+        body: `${names}${extra}`,
+        tag: "verdepratico-urgent-watering"
+      });
+      localStorage.setItem(STORAGE_NOTIF_LOG, new Date().toISOString().slice(0, 10));
+    }
+
+    function checkUrgentNotificationsAuto() {
+      if (localStorage.getItem(STORAGE_NOTIF_AUTO) !== "1") return;
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      const urgent = getUrgentWateringPlants();
+      if (!urgent.length) return;
+      const today = new Date().toISOString().slice(0, 10);
+      const lastNotified = localStorage.getItem(STORAGE_NOTIF_LOG);
+      if (lastNotified === today) return;
+      requestAndTestNotifications(true);
+    }
+
+    function startNotificationScheduler() {
+      stopNotificationScheduler();
+      notifIntervalId = setInterval(checkUrgentNotificationsAuto, 60 * 60 * 1000);
+    }
+
+    function stopNotificationScheduler() {
+      if (notifIntervalId) {
+        clearInterval(notifIntervalId);
+        notifIntervalId = null;
+      }
+    }
+
+    function exportUrgentIcs() {
+      const urgent = getUrgentWateringPlants();
+      if (!urgent.length) {
+        alert("Nessuna pianta urgente da esportare nel calendario.");
+        return;
+      }
+      const now = new Date();
+      const stamp = now.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const start = new Date(now.getTime() + 15 * 60 * 1000);
+      const dtStart = start.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const summary = `VerdePratico: irrigare ${urgent.length} piante`;
+      const desc = urgent.map(u => `- ${u.p.name} (pH ${Number(u.p.phMin).toFixed(1)}-${Number(u.p.phMax).toFixed(1)})`).join("\r\n");
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//VerdePratico//IT",
+        "BEGIN:VEVENT",
+        `UID:verdepratico-${Date.now()}@local`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART:${dtStart}`,
+        `SUMMARY:${summary}`,
+        `DESCRIPTION:${desc}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `verdepratico-irrigazione-${now.toISOString().slice(0, 10)}.ics`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    // Init
+    updateApiKeyIndicator();
+    applyCachedPhotos();
+    renderCatalog();
+    updateDiaryCount();
+    updateNotificationUI();
+    if (localStorage.getItem(STORAGE_NOTIF_AUTO) === "1") {
+      startNotificationScheduler();
+      setTimeout(checkUrgentNotificationsAuto, 1500);
+    }
+    syncAllRealPhotos();
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
