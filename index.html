@@ -4459,7 +4459,22 @@
             localStorage.setItem(STORAGE_MANUAL_PHOTOS, JSON.stringify(manualPhotoOverrides));
             applyCachedPhotos();
           }
-          renderCatalog();
+          (function bindGenreControls() {
+          const sel = document.getElementById("filterCategory");
+          if (sel && !sel.dataset.genreBound) {
+            sel.dataset.genreBound = "1";
+            sel.addEventListener("change", () => {
+              activeGenreSection = sel.value || "tutte";
+              renderCatalog();
+            });
+          }
+          const grp = document.getElementById("groupByGenreToggle");
+          if (grp && !grp.dataset.genreBound) {
+            grp.dataset.genreBound = "1";
+            grp.addEventListener("change", () => renderCatalog());
+          }
+        })();
+        renderCatalog();
           renderDiary();
           updateDiaryCount();
           alert("Backup importato correttamente!");
@@ -4676,12 +4691,15 @@
     }
 
     function selectGenreSection(sectionId) {
-      activeGenreSection = sectionId;
+      activeGenreSection = sectionId || "tutte";
       const sel = document.getElementById("filterCategory");
       if (sel) {
-        if (sectionId === "tutte") sel.value = "tutte";
-        else if (["Interno", "Esterno", "Succulenta", "Officinali & Commestibili", "Aromatica", "Frutta"].includes(sectionId)) {
-          sel.value = sectionId;
+        if (activeGenreSection === "tutte") {
+          sel.value = "tutte";
+        } else if (Array.from(sel.options).some(opt => opt.value === activeGenreSection)) {
+          sel.value = activeGenreSection;
+        } else {
+          sel.value = "tutte";
         }
       }
       renderCatalog();
@@ -4707,9 +4725,6 @@
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const catSel = document.getElementById("filterCategory");
       const cat = catSel ? catSel.value : "tutte";
-      if (cat !== activeGenreSection && (cat === "tutte" || GENRE_SECTIONS.some(s => s.id === cat))) {
-        activeGenreSection = cat;
-      }
       const light = document.getElementById("filterLight").value;
       const diff = document.getElementById("filterDifficulty").value;
       const groupByGenre = !!document.getElementById("groupByGenreToggle")?.checked;
@@ -4761,7 +4776,8 @@
             <div class="p-4 flex-1 flex flex-col">
               <h3 class="font-bold text-base text-[#1f402a] leading-snug">${p.name}</h3>
               <p class="text-xs italic text-gray-500 mb-2.5">${p.scientific || ""}</p>
-              <p class="text-xs text-gray-700 line-clamp-2 mb-3"><strong>Terriccio:</strong> ${p.soil}</p>
+              <p class="text-xs text-gray-700 line-clamp-2 mb-2"><strong>Terriccio:</strong> ${p.soil}</p>
+              ${(p.category || "").toLowerCase().includes("officinal") ? `<p class="text-[11px] text-emerald-900 bg-emerald-50/90 border border-emerald-200/70 rounded-lg px-2.5 py-1.5 line-clamp-2 mb-3"><strong>Proprietà curative:</strong> ${getHealingProperties(p)}</p>` : ""}
               <div class="mt-auto space-y-2">
                 <div class="flex items-center justify-between text-xs text-gray-600">
                   <span>Est: ogni <strong>${p.waterSummer} gg</strong></span>
@@ -4805,6 +4821,34 @@
         grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5";
         grid.innerHTML = filtered.map(renderCard).join("");
       }
+    }
+
+    
+    const OFFICINAL_HEALING_DB = {
+      "calendula": "Lenitiva, cicatrizzante e antinfiammatoria cutanea (fiori in oleolito o pomata); uso interno blando per mucose gastriche.",
+      "valeriana": "Rilassante, sedativa lieve e antispasmodica (radice/rizoma in infuso o estratto); può potenziare farmaci sedativi.",
+      "melissa": "Antispasmodica digestiva, calmante e antivirale lieve (foglie in infuso); cautela in ipotiroidismo.",
+      "salvia": "Astringente, antisettica del cavo orale e digestiva (foglie); evitare dosi elevate o uso prolungato in gravidanza.",
+      "tarassaco": "Depurativa, diuretica e coleretica/digestiva (radice e foglie); cautela in ostruzione delle vie biliari.",
+      "issopo": "Espettorante e balsamica delle vie respiratorie (sommità fiorite); usare con cautela per oli essenziali concentrati.",
+      "zenzero": "Antinausea, digestiva, carminativa e antinfiammatoria lieve (rizoma); attenzione con anticoagulanti ad alte dosi.",
+      "altea": "Emolliente e protettiva delle mucose respiratorie e gastrointestinali (radice/fiori in macerato a freddo).",
+      "polmonaria": "Lenitiva ed emolliente delle vie respiratorie (parti aeree); raccogliere solo da fonti sicure e ben identificate.",
+      "betonica": "Tradizionalmente tonica, digestiva e lenitiva lieve (sommità fiorite); evitare in gravidanza.",
+      "borragine": "Emolliente e sudorifera in uso tradizionale; evitare uso interno frequente per alcaloidi pirrolizidinici.",
+      "consolida": "Lenitiva e rigenerante cutanea solo per uso esterno su cute integra (radice/foglie); non per uso interno."
+    };
+
+    function getHealingProperties(p) {
+      if (p && p.healingProperties) return p.healingProperties;
+      const hay = `${p?.id || ""} ${p?.name || ""} ${p?.scientific || ""}`.toLowerCase();
+      for (const [k, v] of Object.entries(OFFICINAL_HEALING_DB)) {
+        if (hay.includes(k)) return v;
+      }
+      if ((p?.category || "").toLowerCase().includes("officinal")) {
+        return "Pianta officinale di interesse erboristico/fitoterapico: verificare parti utilizzate, preparazioni e possibili controindicazioni prima dell'uso.";
+      }
+      return "";
     }
 
     function openDetail(id) {
@@ -4854,6 +4898,12 @@
             <div class="text-xs font-bold text-[#1f402a] mb-1">Terriccio consigliato</div>
             <p class="text-sm text-gray-700">${p.soil}</p>
           </div>
+          ${(p.category || "").toLowerCase().includes("officinal") ? `
+          <div class="bg-emerald-50/80 rounded-xl p-3.5 border border-emerald-200">
+            <div class="text-xs font-bold text-[#1f402a] mb-1">Proprietà curative e uso officinale</div>
+            <p class="text-sm text-gray-800 leading-relaxed">${getHealingProperties(p)}</p>
+            <p class="text-[11px] text-emerald-900/80 mt-2">Nota: informazione a scopo divulgativo; per impieghi fitoterapici o terapeutici consulta un professionista.</p>
+          </div>` : ""}
 
           <div class="bg-gray-50 rounded-xl p-3.5 border border-gray-100">
             <div class="flex justify-between text-xs font-bold text-[#1f402a] mb-1.5">

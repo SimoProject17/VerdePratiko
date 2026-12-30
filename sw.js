@@ -1,4 +1,4 @@
-const CACHE_NAME = "verdepratico-pwa-v5";
+const CACHE_NAME = "verdepratico-pwa-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -25,6 +25,21 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const isNav = event.request.mode === "navigate" || (event.request.url && event.request.url.endsWith(".html"));
+  if (isNav) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => {
       return (
