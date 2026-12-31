@@ -5260,15 +5260,16 @@
 1) Stato generale
 2) Problemi visibili (foglie gialle, secche, marciume, parassiti, carenze) o se sembra sana
 3) Azioni immediate consigliate (irrigazione, luce, trattamenti).`;
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
+          const { rawText } = await callGeminiWithRetry(
+            model,
+            apiKey,
+            {
               contents: [{ parts: [{ text: diagPrompt }, { inline_data: { mime_type: mimeType, data: base64Data } }] }]
-            })
-          });
-          const rawText = await resp.text();
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${rawText.slice(0, 260)}`);
+            },
+            (msg) => {
+              if (typeof statusEl !== "undefined" && statusEl) statusEl.textContent = msg;
+            }
+          );
           const jsonResp = JSON.parse(rawText);
           const diagText = jsonResp?.candidates?.[0]?.content?.parts?.[0]?.text || "Nessuna risposta ricevuta.";
           document.getElementById("photoLoading").classList.add("hidden");
@@ -5296,10 +5297,10 @@
   "tip": "consiglio pratico sintetico"
 }`;
 
-        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
+        const { rawText } = await callGeminiWithRetry(
+          model,
+          apiKey,
+          {
             contents: [{
               parts: [
                 { text: prompt },
@@ -5307,13 +5308,12 @@
               ]
             }],
             generationConfig: { responseMimeType: "application/json" }
-          })
-        });
-
-        const rawText = await resp.text();
-        if (!resp.ok) {
-          throw new Error(`HTTP ${resp.status}: ${rawText.slice(0, 260)}`);
-        }
+          },
+          (msg) => {
+            if (typeof statusBox !== "undefined" && statusBox) statusBox.textContent = msg;
+            else if (typeof status !== "undefined" && status) status.textContent = msg;
+          }
+        );
 
         const jsonResp = JSON.parse(rawText);
         const text = jsonResp?.candidates?.[0]?.content?.parts?.[0]?.text || "";
@@ -5875,6 +5875,53 @@
         }, 700);
       });
     })();
+  
+    // Retry automatico su errori temporanei di congestione (503 / 429) con fallback su modelli alternativi
+    async function callGeminiWithRetry(model, apiKey, payload, onStatus) {
+      const candidates = [model, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"]
+        .filter((m, i, arr) => m && arr.indexOf(m) === i);
+      const delays = [1500, 3000, 5000];
+      let lastError = null;
+
+      for (let mIdx = 0; mIdx < candidates.length; mIdx++) {
+        const currentModel = candidates[mIdx];
+        for (let attempt = 0; attempt <= delays.length; attempt++) {
+          if (attempt > 0) {
+            const sec = (delays[attempt - 1] / 1000).toFixed(1).replace(/\.0$/, "");
+            if (onStatus) onStatus(`Server congestionato (HTTP 503/429). Nuovo tentativo ${attempt}/${delays.length} su ${currentModel} tra ${sec}s...`);
+            await new Promise(r => setTimeout(r, delays[attempt - 1]));
+          } else if (mIdx > 0 && onStatus) {
+            onStatus(`Cambio automatico al modello di riserva (${currentModel})...`);
+          }
+
+          try {
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(currentModel)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            const rawText = await resp.text();
+            if (resp.ok) {
+              return { resp, rawText, usedModel: currentModel };
+            }
+            lastError = new Error(`HTTP ${resp.status}: ${rawText.slice(0, 260)}`);
+            if (resp.status === 503 || resp.status === 429) {
+              continue; // ritenta con backoff
+            }
+            // Se 404 su modello di fallback, passa al successivo
+            if (resp.status === 404 && mIdx < candidates.length - 1) {
+              break;
+            }
+            throw lastError;
+          } catch (err) {
+            lastError = err;
+            if (attempt < delays.length) continue;
+          }
+        }
+      }
+      throw lastError || new Error("Tutti i tentativi automatici verso Gemini sono falliti.");
+    }
+
   </script>
 
 </body>
